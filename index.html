@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2a4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HD Aşılama">
+<meta name="author" content="Prof. Dr. Ekrem KARA">
+<meta name="description" content="Diyalizde aşılama karar destek uygulaması. Prof. Dr. Ekrem KARA, RTEÜ Nefroloji. Çevrimdışı çalışır; veriler cihazda kalır.">
+<title>Diyalizde Aşılama · Karar Destek</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --navy:#0b2a4a; --ink:#0E2235; --teal:#0F6B68; --deep:#0A4A48; --teal-bg:#E4F0EE; --teal-bd:#7FB5AE;
+  --cu:#A8532A; --cu-bg:#FBEFE6; --cu-bd:#D09A74; --body:#39485A; --mut:#5B6878; --line:#DDD6C8;
+  --paper:#F7F5F0; --card:#FFFEFB; --card-bd:#CFC5B3; --r:16px;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+
+--input:#fff; --zebra:rgba(14,34,53,.035); --ink-card:#0E2235; --hl:#DCEBE8; --track:#E8E3D8; --bar:#ECE8E0;
+}
+:root[data-theme="dark"]{
+  --ink:#E6EDF3; --teal:#4CB8AE; --deep:#7FD1C8; --teal-bg:#123432; --teal-bd:#2D6B66;
+  --cu:#E59A72; --cu-bg:#3A2419; --cu-bd:#7A4A32; --body:#C9D4DE; --mut:#93A3B5; --line:#2A3B52;
+  --paper:#0E1824; --card:#152233; --card-bd:#2A3B52; --input:#0F1B2A; --zebra:rgba(255,255,255,.035); --ink-card:#0A1420; --hl:#173A3A; --track:#22324A; --bar:#22324A;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--body);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--teal)}
+header.top{background:var(--navy);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 20px 0}
+.brand{display:flex;align-items:center;gap:14px;max-width:1200px;margin:0 auto}
+.brand a.logo{display:flex;flex:none}
+.brand svg{width:54px;height:54px;border-radius:13px;box-shadow:0 0 0 2px rgba(156,201,195,.45),0 4px 12px rgba(0,0,0,.3)}
+.brand .lines{line-height:1.25}
+.brand .lines b{display:block;font-size:17px}
+.brand .lines span{display:block;font-size:13px;color:#BFD3E3}
+.status{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:#BFD3E3;flex-wrap:wrap;justify-content:flex-end}
+.dot{width:10px;height:10px;border-radius:50%;background:#5DD39E;display:inline-block}
+.dot.off{background:#E9A27F}
+nav.tabs{max-width:1200px;margin:12px auto 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{color:#D7E3EE;text-decoration:none;padding:11px 16px;border-radius:12px 12px 0 0;font-weight:600;font-size:15px;white-space:nowrap}
+nav.tabs a.on{background:var(--paper);color:var(--ink)}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 40px}
+h1{font-family:var(--serif);color:var(--ink);font-weight:600;font-size:30px;margin:4px 0 6px;line-height:1.2}
+h2{font-family:var(--serif);color:var(--ink);font-weight:600;font-size:22px;margin:0 0 10px}
+.lead{color:var(--mut);margin:0 0 20px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:1.4px;color:var(--teal);text-transform:uppercase;margin:0 0 6px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:2px solid var(--card-bd);border-radius:var(--r);padding:18px 20px;box-shadow:0 4px 14px rgba(14,34,53,.07)}
+.card.teal{background:var(--teal-bg);border-color:var(--teal-bd)}
+.card.cu{background:var(--cu-bg);border-color:var(--cu-bd)}
+.card.ink{background:var(--ink-card);border-color:var(--ink-card);color:#fff}
+.card.ink h2{color:#fff}
+.big{font-family:var(--serif);font-size:40px;font-weight:600;line-height:1.05;color:var(--teal)}
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--teal-bg);color:var(--teal)}
+.pill.cu{background:var(--cu-bg);color:var(--cu)}
+.pill.gr{background:var(--bar);color:var(--mut)}
+.pill.ink{background:var(--ink-card);color:#fff}
+label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin:12px 0 5px}
+input,select{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--input);color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--teal)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>*{flex:1;min-width:150px}
+.chk{display:flex;align-items:center;gap:9px;font-weight:600;font-size:14px;color:var(--body);margin:8px 0}
+.chk input{width:20px;height:20px;accent-color:var(--teal)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--teal);color:#fff}
+.btn.alt{background:var(--card);color:var(--teal);border:2px solid var(--teal-bd)}
+.btn.cu{background:var(--cu)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+fieldset{border:0;padding:0;margin:0 0 6px}
+legend{font-family:var(--serif);font-size:19px;color:var(--ink);font-weight:600;margin-bottom:4px}
+.plan{display:flex;flex-direction:column;gap:12px}
+.item{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:2px solid var(--card-bd);border-radius:14px;padding:14px 16px}
+.item .sw{flex:none;width:14px;height:14px;border-radius:4px;margin-top:6px}
+.item h3{margin:0;font-size:17px;color:var(--ink)}
+.item p{margin:3px 0 0;font-size:14.5px}
+.item .when{margin-left:auto;flex:none;text-align:right}
+.item.done{opacity:.72}
+.item.warn{background:var(--cu-bg);border-color:var(--cu-bd)}
+.ev{font-size:11px;font-weight:800;letter-spacing:1px;border:1.5px solid currentColor;border-radius:5px;padding:1px 6px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--teal);border-bottom:2px solid var(--ink);padding:8px}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(odd){background:var(--zebra)}
+.tl{position:relative;overflow-x:auto;padding-bottom:6px}
+.tl svg{min-width:620px;width:100%}
+.planwrap{grid-template-columns:minmax(300px,.8fr) 1.2fr;align-items:start}
+@media(max-width:900px){.planwrap{grid-template-columns:1fr}}
+.step{display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.note{font-size:13px;color:var(--mut)}
+.res{margin-top:14px;padding:16px;border-radius:14px;font-weight:600}
+.res.ok{background:var(--teal-bg);color:var(--deep)}
+.theme{display:inline-flex;background:rgba(255,255,255,.08);border-radius:10px;padding:3px;gap:2px}
+.theme button{border:0;background:transparent;color:#BFD3E3;font:inherit;font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:8px;cursor:pointer}
+.theme button.on{background:#FFFEFB;color:#0b2a4a}
+.res.bad{background:var(--cu-bg);color:var(--cu)}
+footer{max-width:1200px;margin:0 auto;padding:0 20px 30px;font-size:12.5px;color:var(--mut)}
+.empty{color:var(--mut);font-style:italic}
+@media print{
+  :root{--ink:#0E2235;--teal:#0F6B68;--body:#39485A;--mut:#5B6878;--paper:#fff;--card:#fff;--card-bd:#CFC5B3;--line:#DDD6C8;--teal-bg:#E4F0EE;--cu-bg:#FBEFE6;--cu:#A8532A;--hl:#DCEBE8;--zebra:rgba(14,34,53,.035)}
+  header.top,nav.tabs,.noprint,footer .noprint{display:none!important}
+  body{background:#fff}
+  main{padding:0}
+  .card,.item{box-shadow:none;break-inside:avoid}
+  .printhead{display:block!important}
+}
+.printhead{display:none;border-bottom:2px solid var(--ink);margin-bottom:14px;padding-bottom:8px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <a class="logo" href="#/pano" aria-label="Ana sayfa"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="lbg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#163A5C"/><stop offset="1" stop-color="#0B2A4A"/></radialGradient><radialGradient id="lvg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#CF7344"/><stop offset="1" stop-color="#8E3F1C"/></radialGradient></defs><rect width="100" height="100" rx="24" fill="url(#lbg)"/><circle cx="50" cy="50" r="40" fill="none" stroke="#21496A" stroke-width="1.5"/><circle cx="50" cy="50" r="31" fill="none" stroke="#2A5C7A" stroke-width="1.3"/><line x1="50.0" y1="38.0" x2="50.0" y2="32.5" stroke="#E8AE88" stroke-width="2.2" stroke-linecap="round"/><circle cx="50.0" cy="32.5" r="2.4" fill="#E8AE88"/><line x1="57.1" y1="40.3" x2="60.3" y2="35.8" stroke="#E8AE88" stroke-width="2.2" stroke-linecap="round"/><circle cx="60.3" cy="35.8" r="2.4" fill="#E8AE88"/><line x1="61.4" y1="46.3" x2="66.6" y2="44.6" stroke="#E8AE88" stroke-width="2.2" stroke-linecap="round"/><circle cx="66.6" cy="44.6" r="2.4" fill="#E8AE88"/><line x1="61.4" y1="53.7" x2="66.6" y2="55.4" stroke="#E8AE88" stroke-width="2.2" stroke-linecap="round"/><circle cx="66.6" cy="55.4" r="2.4" fill="#E8AE88"/><line x1="57.1" y1="59.7" x2="60.3" y2="64.2" stroke="#E8AE88" stroke-width="2.2" stroke-linecap="round"/><circle cx="60.3" cy="64.2" r="2.4" fill="#E8AE88"/><line x1="50.0" y1="62.0" x2="50.0" y2="67.5" stroke="#E8AE88" stroke-width="2.2" stroke-linecap="round"/><circle cx="50.0" cy="67.5" r="2.4" fill="#E8AE88"/><line x1="42.9" y1="59.7" x2="39.7" y2="64.2" stroke="#E8AE88" stroke-width="2.2" stroke-linecap="round"/><circle cx="39.7" cy="64.2" r="2.4" fill="#E8AE88"/><line x1="38.6" y1="53.7" x2="33.4" y2="55.4" stroke="#E8AE88" stroke-width="2.2" stroke-linecap="round"/><circle cx="33.4" cy="55.4" r="2.4" fill="#E8AE88"/><line x1="38.6" y1="46.3" x2="33.4" y2="44.6" stroke="#E8AE88" stroke-width="2.2" stroke-linecap="round"/><circle cx="33.4" cy="44.6" r="2.4" fill="#E8AE88"/><line x1="42.9" y1="40.3" x2="39.7" y2="35.8" stroke="#E8AE88" stroke-width="2.2" stroke-linecap="round"/><circle cx="39.7" cy="35.8" r="2.4" fill="#E8AE88"/><circle cx="50" cy="50" r="12.5" fill="url(#lvg)"/><circle cx="50" cy="50" r="6.8" fill="none" stroke="#F0C2A2" stroke-width="1.3" opacity=".7"/><line x1="80.4" y1="80.4" x2="73.3" y2="73.3" stroke="#7FD1C8" stroke-width="3.4" stroke-linecap="round"/><line x1="73.3" y1="73.3" x2="65.0" y2="71.9" stroke="#7FD1C8" stroke-width="3.4" stroke-linecap="round"/><line x1="73.3" y1="73.3" x2="71.9" y2="65.0" stroke="#7FD1C8" stroke-width="3.4" stroke-linecap="round"/><line x1="19.6" y1="80.4" x2="26.7" y2="73.3" stroke="#7FD1C8" stroke-width="3.4" stroke-linecap="round"/><line x1="26.7" y1="73.3" x2="28.1" y2="65.0" stroke="#7FD1C8" stroke-width="3.4" stroke-linecap="round"/><line x1="26.7" y1="73.3" x2="35.0" y2="71.9" stroke="#7FD1C8" stroke-width="3.4" stroke-linecap="round"/><line x1="19.6" y1="19.6" x2="26.7" y2="26.7" stroke="#7FD1C8" stroke-width="3.4" stroke-linecap="round"/><line x1="26.7" y1="26.7" x2="35.0" y2="28.1" stroke="#7FD1C8" stroke-width="3.4" stroke-linecap="round"/><line x1="26.7" y1="26.7" x2="28.1" y2="35.0" stroke="#7FD1C8" stroke-width="3.4" stroke-linecap="round"/><line x1="80.4" y1="19.6" x2="73.3" y2="26.7" stroke="#7FD1C8" stroke-width="3.4" stroke-linecap="round"/><line x1="73.3" y1="26.7" x2="71.9" y2="35.0" stroke="#7FD1C8" stroke-width="3.4" stroke-linecap="round"/><line x1="73.3" y1="26.7" x2="65.0" y2="28.1" stroke="#7FD1C8" stroke-width="3.4" stroke-linecap="round"/></svg></a>
+    <div class="lines"><b>Diyalizde Aşılama</b><span>Prof. Dr. Ekrem KARA</span><span>RTEÜ Tıp Fakültesi · İç Hastalıkları AD, Nefroloji BD</span></div>
+    <div class="status"><span class="dot" id="netdot"></span><span id="nettxt">Çevrimiçi</span><span>· veriler cihazda</span><div class="theme" role="group" aria-label="Tema"><button type="button" data-th="light">Açık</button><button type="button" data-th="dark">Koyu</button><button type="button" data-th="auto">Otomatik</button></div></div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <a href="#/pano">Pano</a><a href="#/plan">Hasta planı</a><a href="#/hbv">Hepatit B</a><a href="#/takvim">Takvim</a><a href="#/hastalar">Kayıtlar</a><a href="#/kaynak">Kaynaklar</a>
+  </nav>
+</header>
+<main id="app"></main>
+<footer><p>Prof. Dr. Ekrem KARA · RTEÜ Tıp Fakültesi, Nefroloji BD. Bu uygulama karar destek amaçlıdır; nihai karar klinisyene aittir. Öneriler CDC/ACIP erişkin aşı takvimi, CDC hemodiyaliz enfeksiyon kontrolü önerileri, EASL 2025, KDIGO, NACI 2026 ve ulusal önerilere (EKMUD, Klimik) dayanır. Ürün erişimi ve geri ödeme için TİTCK ve SUT güncel durumu doğrulanmalıdır. Kayıtlar yalnızca bu cihazın tarayıcısında saklanır.</p></footer>
+
+<script>
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const C={teal:'#0F6B68',deep:'#0A4A48',cu:'#A8532A',ink:'#0E2235',mut:'#5B6878',g:'#2F6F6C'};
+const store={
+  get(){try{return JSON.parse(localStorage.getItem('hdasi.kayit')||'[]')}catch(e){return []}},
+  set(v){try{localStorage.setItem('hdasi.kayit',JSON.stringify(v))}catch(e){alert('Kayıt yapılamadı: tarayıcı depolaması kullanılamıyor.')}}
+};
+let draft=null;
+
+/* ---------- tema ---------- */
+const mq=matchMedia('(prefers-color-scheme: dark)');
+function getTh(){try{return localStorage.getItem('hdasi.tema')||'auto'}catch(e){return 'auto'}}
+function applyTh(){const t=getTh();const dark=t==='dark'||(t==='auto'&&mq.matches);document.documentElement.dataset.theme=dark?'dark':'light';
+  document.querySelector('meta[name=theme-color]').content=dark?'#0E1824':'#0b2a4a';
+  document.querySelectorAll('.theme button').forEach(b=>b.classList.toggle('on',b.dataset.th===t));
+  if(location.hash.indexOf('plan')>=0 && document.getElementById('f')) renderPlan();}
+document.querySelectorAll('.theme button').forEach(b=>b.onclick=()=>{try{localStorage.setItem('hdasi.tema',b.dataset.th)}catch(e){};applyTh()});
+mq.addEventListener('change',applyTh);
+const cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const col=c=>{if(document.documentElement.dataset.theme!=='dark')return c;return ({'#0E2235':'#A9BBCF','#5B6878':'#7F90A3','#0A4A48':'#3E9C93'})[c]||c};
+/* ---------- net status ---------- */
+function net(){const on=navigator.onLine;$('#netdot').classList.toggle('off',!on);$('#nettxt').textContent=on?'Çevrimiçi':'Çevrimdışı'}
+addEventListener('online',net);addEventListener('offline',net);net();
+
+/* ---------- plan engine (yalnız kılavuz önerileri) ---------- */
+function buildPlan(d){
+  const out=[]; const age=+d.age||0; const dial=d.mod==='HD'||d.mod==='PD';
+  const add=(o)=>out.push(o);
+  // Hepatit B
+  if(d.hbsag==='pos'){
+    add({k:'HBV',t:'Hepatit B aşısı',c:C.cu,warn:true,what:'HBsAg pozitif: aşı yapılmaz.',how:'Hemodiyalizde ayrı oda, makine ve personel.',when:'—',m:[]});
+  } else if(d.hbsag==='neg' && d.antihbc==='pos'){
+    add({k:'HBV',t:'Hepatit B',c:C.mut,what:'Anti-HBc pozitif: geçirilmiş enfeksiyon olasılığı.',how:'Aşılama ve izlem kararı için ilgili kılavuza göre değerlendirin (CDC 2001).',when:'Değerlendirme',m:[]});
+  } else if(d.hbsag==='neg'){
+    const ahbs=d.antihbs===''?null:+d.antihbs, ser=+d.series||0;
+    if(ahbs!==null && ahbs>=10 && ser>=1){
+      add({k:'HBV',t:'Hepatit B · aşıyla bağışık',c:C.teal,done:true,what:'anti-HBs ≥10 mIU/mL.',how:'Yılda bir anti-HBs; <10 olursa 1 rapel (sonrası test gerekmez). HBsAg izlemi gerekmez.',when:'Yıllık',m:[12]});
+    } else if(ser>=2){
+      add({k:'HBV',t:'Hepatit B · yanıtsız',c:C.cu,warn:true,what:'İki tam seriden sonra anti-HBs <10 mIU/mL.',how:'Üçüncü seri önerilmez; duyarlı hasta olarak aylık HBsAg ile izlenir; maruziyette hepatit B immünglobulini (HBIG) değerlendirilir.',when:'Aylık HBsAg',m:[]});
+    } else if(ser===1){
+      add({k:'HBV',t:'Hepatit B · ikinci tam seri',c:C.teal,what:'Birinci seriden sonra anti-HBs <10 mIU/mL.',how:'İkinci tam seri; adjuvanlı aşıya geçiş düşünülebilir. Seriden 1–2 ay sonra anti-HBs. Duyarlı olduğu sürece aylık HBsAg.',when:'0, 1, 2, 6. ay',m:[0,1,2,6],test:[7.5]});
+    } else {
+      add({k:'HBV',t:'Hepatit B · birinci seri',c:C.teal,what:'Duyarlı hasta (HBsAg−, anti-HBc−, anti-HBs <10).',how:'Engerix-B 40 µg 0-1-2-6. ay (4 doz) ya da Recombivax HB 40 µg 0-1-6. ay. HepB-CpG (Heplisav-B): 2 doz + anti-HBs, <10 ise 2 doz daha (CDC). Son dozdan 1–2 ay sonra anti-HBs. Duyarlı olduğu sürece aylık HBsAg.',when:'0, 1, 2, 6. ay',m:[0,1,2,6],test:[7.5]});
+    }
+  }
+  if(d.hbsag===''){
+    add({k:'HBV',t:'Hepatit B serolojisi',c:C.cu,warn:true,what:'Seroloji bilinmiyor.',how:'Üçlü panel: HBsAg, anti-HBs, total anti-HBc. Aşıdan sonraki 2 hafta HBsAg ölçülmez.',when:'Önce test',m:[]});
+  }
+  // İnfluenza
+  add({k:'FLU',t:'İnfluenza',c:C.teal,what:age>=65?'≥65 yaş: güçlendirilmiş aşı (yüksek doz, adjuvanlı veya rekombinant).':'İnaktive aşı (nazal canlı aşı değil).',how:'Her yıl; Eylül–Ekim tercih edilir, sezon boyunca yapılabilir.',when:'Her yıl',season:true});
+  // Pnömokok
+  const pp=d.pneumo;
+  if(pp==='none') add({k:'PNO',t:'Pnömokok',c:C.deep,what:'Konjuge aşı yok ya da bilinmiyor.',how:'PCV20 ya da PCV21 tek doz; ya da PCV15 → ≥8 hafta → PPSV23.',when:'0. ay',m:[0]});
+  else if(pp==='ppsv23') add({k:'PNO',t:'Pnömokok',c:C.deep,what:'Yalnız PPSV23 almış.',how:'PPSV23’ten ≥1 yıl sonra PCV20, PCV21 veya PCV15.',when:'≥1 yıl sonra'});
+  else if(pp==='pcv13') add({k:'PNO',t:'Pnömokok',c:C.deep,what:'PCV13 (± PPSV23) almış.',how:'Son pnömokok dozundan ≥5 yıl sonra PCV20 veya PCV21.',when:'≥5 yıl sonra'});
+  else if(pp==='pcv15') add({k:'PNO',t:'Pnömokok',c:C.deep,what:'PCV15 almış, PPSV23 yok.',how:'≥8 hafta sonra PPSV23.',when:'≥8 hafta sonra'});
+  else if(pp==='pcv2021') add({k:'PNO',t:'Pnömokok',c:C.deep,done:true,what:'PCV20 veya PCV21 almış.',how:'Seri tamamlanmıştır; ek doz önerilmez.',when:'Tamam'});
+  // RSV
+  if(d.rsv==='yes') add({k:'RSV',t:'RSV',c:C.cu,done:true,what:'Daha önce RSV aşısı almış.',how:'Tekrar dozu önerilmez.',when:'Tamam'});
+  else if(age>=75) add({k:'RSV',t:'RSV',c:C.cu,what:'≥75 yaş.',how:'Tek doz; yılın herhangi bir zamanında, tercihen yaz sonu–sonbahar.',when:'Tek doz',m:[0]});
+  else if(age>=50 && dial) add({k:'RSV',t:'RSV',c:C.cu,what:'50–74 yaş, diyaliz hastası (ACIP yüksek risk).',how:'Tek doz; tercihen yaz sonu–sonbahar.',when:'Tek doz',m:[0]});
+  else if(age>=18 && dial) add({k:'RSV',t:'RSV',c:C.mut,what:'18–49 yaş, diyaliz hastası.',how:'ABD (ACIP) bu yaş için öneri vermiyor; Kanada (NACI, Nisan 2026) diyaliz alan tüm erişkinlere tek doz öneriyor.',when:'Bireysel'});
+  else if(age>=50) add({k:'RSV',t:'RSV',c:C.mut,what:'50–74 yaş, diyaliz dışı.',how:'Yüksek risk koşulu varsa tek doz (ACIP).',when:'Risk varsa'});
+  // Zona
+  const rzvAge = age>=50 || (age>=19 && d.immuno);
+  if(rzvAge){
+    const g=+d.rzv||0;
+    if(g>=2) add({k:'RZV',t:'Rekombinant zoster aşısı (RZV)',c:C.g,done:true,what:'İki doz tamamlanmış.',how:'Rapel önerilmez.',when:'Tamam'});
+    else if(g===1) add({k:'RZV',t:'Rekombinant zoster aşısı (RZV)',c:C.g,what:'Bir doz yapılmış.',how:'İkinci doz ilk dozdan 2–6 ay sonra. Canlı zoster aşısı (ZVL) kullanılmaz.',when:'2. doz',m:[]});
+    else add({k:'RZV',t:'Rekombinant zoster aşısı (RZV)',c:C.g,what:age>=50?'≥50 yaş.':'≥19 yaş, immünsüpresif tedavi.',how:'2 doz, 2–6 ay arayla; rapel önerilmez.',when:'0. ay + 2–6 ay',m:[0],win:[2,6]});
+  }
+  // COVID-19
+  add({k:'COV',t:'COVID-19',c:C.ink,what:age>=65?'≥65 yaş.':'≥18 yaş.',how:age>=65?'Güncel (2026–27) formül; 6 ay arayla 2 doz.':'Güncel (2026–27) formül; 1 doz.',when:age>=65?'0. ve 6. ay':'Her sezon',m:age>=65?[0,6]:[0]});
+  // Tdap/Td
+  if(d.tdap==='no') add({k:'TD',t:'Tetanoz, difteri, boğmaca',c:C.mut,what:'Tdap hiç yapılmamış ya da bilinmiyor.',how:'Bir kez Tdap; sonra 10 yılda bir Td/Tdap.',when:'0. ay',m:[0]});
+  else if(d.tdap==='old') add({k:'TD',t:'Tetanoz–difteri',c:C.mut,what:'Son Td/Tdap ≥10 yıl önce.',how:'Td/Tdap rapeli.',when:'0. ay',m:[0]});
+  else add({k:'TD',t:'Tetanoz–difteri',c:C.mut,done:true,what:'Son 10 yılda Td/Tdap yapılmış.',how:'10 yılda bir Td/Tdap.',when:'İzlem'});
+  // HPV
+  if(age<=26) add({k:'HPV',t:'İnsan papilloma virüsü (HPV)',c:C.teal,what:'≤26 yaş.',how:'İmmünsüpresyonda 3 doz (0, 1–2, 6. ay). Transplant adayında öncelikli.',when:'0, 1–2, 6. ay',m:[0]});
+  else if(age<=45) add({k:'HPV',t:'İnsan papilloma virüsü (HPV)',c:C.mut,what:'27–45 yaş.',how:'Bireysel karar.',when:'Bireysel'});
+  // Risk temelli
+  if(d.hepa) add({k:'HPA',t:'Hepatit A',c:C.mut,what:'Kronik karaciğer hastalığı, seyahat, HIV veya diğer risk.',how:'2 doz, 0 ve 6–12. ay.',when:'0 ve 6–12. ay',m:[0,6]});
+  if(d.mening) add({k:'MEN',t:'Meningokok',c:C.mut,what:'Aspleni ya da komplement inhibitörü (ekulizumab, ravulizumab).',how:'MenACWY ve MenB; ürüne göre doz ve rapel. İnhibitör başlanmadan önce.',when:'Tedavi öncesi',m:[0]});
+  if(d.mmr) add({k:'MMR',t:'Kızamık-kabakulak-kızamıkçık (MMR), varisella',c:C.cu,what:'Seronegatif, immünsüprese olmayan hasta.',how:'2 doz, ≥4 hafta arayla (canlı aşı). Transplant adayında transplanttan ≥4 hafta önce.',when:'≥4 hafta arayla'});
+  add({k:'LAIV',t:'Canlı influenza (nazal)',c:C.cu,warn:true,what:'KBH’de önerilmez.',how:'İnaktive aşı kullanılır.',when:'—'});
+  return out;
+}
+
+/* ---------- timeline svg ---------- */
+function timeline(plan){
+  const rows=plan.filter(p=>!p.done && !p.warn && ((p.m&&p.m.length)||p.season||p.win||p.test));
+  if(!rows.length) return '';
+  const W=900,L=200,R=16,st=(W-L-R)/12,RH=40,top=36,H=top+rows.length*RH+10;
+  const x=m=>L+m*st; let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="12 aylık aşı planı">`;
+  const T={hl:cv('--hl'),line:cv('--line'),mut:cv('--mut'),teal:cv('--teal'),ink:cv('--ink'),zeb:cv('--zebra'),cubg:cv('--cu-bg'),cu:cv('--cu'),tbg:cv('--teal-bg')};
+  s+=`<rect x="${x(0)-18}" y="0" width="36" height="${H}" rx="8" fill="${T.hl}"/>`;
+  for(let m=0;m<=12;m++){s+=`<line x1="${x(m)}" y1="28" x2="${x(m)}" y2="${H}" stroke="${T.line}" stroke-dasharray="${m%6?'4 4':'0'}"/><text x="${x(m)}" y="20" font-size="13" font-weight="700" text-anchor="middle" fill="${m?T.mut:T.teal}">${m}</text>`}
+  rows.forEach((p,i)=>{const y=top+i*RH+RH/2;
+    if(i%2===0) s+=`<rect x="0" y="${y-RH/2}" width="${W}" height="${RH}" rx="6" fill="${T.zeb}"/>`;
+    s+=`<text x="8" y="${y+5}" font-size="14" font-weight="700" fill="${T.ink}">${esc((p.k==='RZV'?'Zona (RZV)':p.k==='HBV'?'Hepatit B':p.k==='TD'?'Tdap / Td':p.k==='HPV'?'HPV':p.k==='MMR'?'MMR, varisella':p.t))}</text>`;
+    if(p.season) s+=`<rect x="${x(0)-10}" y="${y-12}" width="${x(12)-x(0)+20}" height="24" rx="12" fill="${T.cubg}" stroke="${T.cu}" stroke-dasharray="4 3"/><text x="${(x(0)+x(12))/2}" y="${y+5}" font-size="12.5" font-weight="700" text-anchor="middle" fill="${T.cu}">Her yıl · Eylül–Ekim tercih</text>`;
+    if(p.win) s+=`<rect x="${x(p.win[0])}" y="${y-12}" width="${x(p.win[1])-x(p.win[0])}" height="24" rx="12" fill="${T.tbg}" stroke="${p.c}"/><text x="${(x(p.win[0])+x(p.win[1]))/2}" y="${y+5}" font-size="12.5" font-weight="700" text-anchor="middle" fill="${p.c}">2. doz aralığı</text>`;
+    (p.test||[]).forEach(m=>{s+=`<rect x="${x(m)-38}" y="${y-12}" width="76" height="24" rx="12" fill="${T.cubg}" stroke="${T.cu}"/><text x="${x(m)}" y="${y+5}" font-size="12" font-weight="700" text-anchor="middle" fill="${T.cu}">anti-HBs</text>`});
+    (p.m||[]).forEach((m,k)=>{s+=`<circle cx="${x(m)}" cy="${y}" r="12" fill="${col(p.c)}"/><text x="${x(m)}" y="${y+4.5}" font-size="12" font-weight="800" text-anchor="middle" fill="#fff">${k+1}</text>`});
+  });
+  return s+'</svg>';
+}
+
+/* ---------- views ---------- */
+const V={};
+V.pano=()=>`
+<p class="kicker">Hemodiyalizde aşılama</p><h1>Hangi aşılar? Hangi aralıklarla?</h1>
+<p class="lead">Kılavuz önerilerine dayalı, çevrimdışı çalışan karar destek uygulaması. Hastaya özel plan için <a href="#/plan">Hasta planı</a> sekmesini kullanın.</p>
+<div class="grid g3">
+ <div class="card teal"><p class="kicker">İlk vizit</p><div class="big">Aynı gün</div><p>Endike tüm inaktive aşılar aynı gün, farklı enjeksiyon bölgelerine yapılabilir.</p></div>
+ <div class="card"><p class="kicker">Hepatit B</p><div class="big">40 µg</div><p>0-1-2-6. ay; seriden 1–2 ay sonra anti-HBs, sonra yılda bir. En fazla iki tam seri.</p></div>
+ <div class="card"><p class="kicker">İnfluenza</p><div class="big">Her yıl</div><p>≥65 yaşta güçlendirilmiş aşı; Eylül–Ekim tercih edilir.</p></div>
+ <div class="card"><p class="kicker">Pnömokok</p><div class="big">PCV20/21</div><p>Tek doz; önceki aşılamaya göre seçim.</p></div>
+ <div class="card cu"><p class="kicker" style="color:var(--cu)">RSV</p><div class="big" style="color:var(--cu)">Tek doz</div><p>≥75 yaş; 50–74 yaşta diyaliz hastası (ABD). Kanada: diyalizde ≥18.</p></div>
+ <div class="card"><p class="kicker">Zona · COVID-19</p><div class="big">RZV · 2026–27</div><p>RZV ≥50 yaş, 2 doz (2–6 ay arayla). COVID-19 güncel formül; ≥65 yaşta 6 ay arayla 2 doz.</p></div>
+</div>
+<div class="card" style="margin-top:16px"><p class="kicker">Uygulama</p>
+<div class="grid g2"><div><div class="step"><span class="num">1</span><div>Deltoid kasına intramüsküler; fistülsüz kol tercih edilebilir.</div></div><div class="step"><span class="num">2</span><div>23 G veya ince iğne, en az 2 dk bası; heparin dozuna göre zamanlama.</div></div></div>
+<div><div class="step"><span class="num">3</span><div>Canlı aşılar aynı gün ya da ≥4 hafta arayla.</div></div><div class="step"><span class="num">4</span><div>Aşıdan sonraki 2 hafta HBsAg ölçülmez (geçici antijenemi).</div></div></div></div></div>`;
+
+V.plan=()=>{const d=draft||{};return `
+<p class="kicker">Hastaya özel</p><h1>Aşı planı oluştur</h1>
+<p class="lead">Bilgileri girin; plan, kılavuz önerilerine göre aynı ekranda oluşur. Daha önce aşılanmamış hasta için ilk vizit 0. aydır.</p>
+<div class="grid planwrap">
+<form class="card" id="f" autocomplete="off">
+ <fieldset><legend>Hasta</legend>
+ <div class="row"><div><label for="ad">Ad soyad / protokol no (isteğe bağlı)</label><input id="ad" name="ad" value="${esc(d.ad||'')}"></div></div>
+ <div class="row"><div><label for="age">Yaş</label><input id="age" name="age" type="number" min="18" max="110" value="${esc(d.age||'')}" required></div>
+ <div><label for="mod">Durum</label><select id="mod" name="mod">${[['HD','Hemodiyaliz'],['PD','Periton diyalizi'],['PRE','Prediyaliz KBH']].map(([v,t])=>`<option value="${v}" ${d.mod===v?'selected':''}>${t}</option>`).join('')}</select></div></div>
+ <label class="chk"><input type="checkbox" name="immuno" ${d.immuno?'checked':''}> İmmünsüpresif tedavi (ör. glomerülonefrit)</label>
+ </fieldset>
+ <fieldset><legend>Hepatit B serolojisi</legend>
+ <div class="row"><div><label for="hbsag">HBsAg</label><select id="hbsag" name="hbsag">${[['neg','Negatif'],['pos','Pozitif'],['','Bilinmiyor']].map(([v,t])=>`<option value="${v}" ${ (d.hbsag??'neg')===v?'selected':''}>${t}</option>`).join('')}</select></div>
+ <div><label for="antihbc">Anti-HBc (total)</label><select id="antihbc" name="antihbc">${[['neg','Negatif'],['pos','Pozitif']].map(([v,t])=>`<option value="${v}" ${(d.antihbc??'neg')===v?'selected':''}>${t}</option>`).join('')}</select></div></div>
+ <div class="row"><div><label for="antihbs">Anti-HBs (mIU/mL)</label><input id="antihbs" name="antihbs" type="number" min="0" step="0.1" value="${esc(d.antihbs??'')}" placeholder="boş: ölçülmedi"></div>
+ <div><label for="series">Tamamlanan HBV aşı serisi</label><select id="series" name="series">${[['0','Yok'],['1','1 seri'],['2','2 seri']].map(([v,t])=>`<option value="${v}" ${(d.series??'0')===v?'selected':''}>${t}</option>`).join('')}</select></div></div>
+ </fieldset>
+ <fieldset><legend>Önceki aşılar</legend>
+ <label for="pneumo">Pnömokok</label><select id="pneumo" name="pneumo">${[['none','Konjuge aşı yok / bilinmiyor'],['ppsv23','Yalnız PPSV23'],['pcv13','PCV13 (± PPSV23)'],['pcv15','PCV15 (PPSV23 yok)'],['pcv2021','PCV20 veya PCV21']].map(([v,t])=>`<option value="${v}" ${(d.pneumo??'none')===v?'selected':''}>${t}</option>`).join('')}</select>
+ <div class="row"><div><label for="rsv">RSV aşısı</label><select id="rsv" name="rsv">${[['no','Yapılmadı'],['yes','Yapıldı']].map(([v,t])=>`<option value="${v}" ${(d.rsv??'no')===v?'selected':''}>${t}</option>`).join('')}</select></div>
+ <div><label for="rzv">Rekombinant zoster (RZV)</label><select id="rzv" name="rzv">${[['0','Yok'],['1','1 doz'],['2','2 doz']].map(([v,t])=>`<option value="${v}" ${(d.rzv??'0')===v?'selected':''}>${t}</option>`).join('')}</select></div></div>
+ <label for="tdap">Tetanoz-difteri-boğmaca</label><select id="tdap" name="tdap">${[['no','Tdap hiç yapılmamış / bilinmiyor'],['old','Son Td/Tdap ≥10 yıl önce'],['recent','Son 10 yılda Td/Tdap']].map(([v,t])=>`<option value="${v}" ${(d.tdap??'no')===v?'selected':''}>${t}</option>`).join('')}</select>
+ </fieldset>
+ <fieldset><legend>Risk temelli</legend>
+ <label class="chk"><input type="checkbox" name="hepa" ${d.hepa?'checked':''}> Kronik karaciğer hastalığı, seyahat, HIV (hepatit A)</label>
+ <label class="chk"><input type="checkbox" name="mening" ${d.mening?'checked':''}> Aspleni ya da komplement inhibitörü (meningokok)</label>
+ <label class="chk"><input type="checkbox" name="mmr" ${d.mmr?'checked':''}> MMR/varisella seronegatif, immünsüprese değil</label>
+ </fieldset>
+</form>
+<div id="out"></div>
+</div>`};
+
+function readForm(){const f=$('#f');const fd=new FormData(f);const d={};for(const [k,v] of fd.entries()) d[k]=v;['immuno','hepa','mening','mmr'].forEach(k=>d[k]=f.elements[k].checked);return d}
+function renderPlan(){
+  const d=readForm(); draft=d;
+  if(!d.age){$('#out').innerHTML='<div class="card"><p class="empty">Plan için yaşı girin.</p></div>';return}
+  const pl=buildPlan(d);
+  const items=pl.map(p=>`<div class="item ${p.done?'done':''} ${p.warn?'warn':''}"><span class="sw" style="background:${col(p.c)}"></span><div><h3>${esc(p.t)}</h3><p><b>${esc(p.what)}</b></p><p>${esc(p.how)}</p></div><div class="when"><span class="pill ${p.done?'gr':p.warn?'cu':''}">${esc(p.when)}</span></div></div>`).join('');
+  $('#out').innerHTML=`<div class="printhead"><b>Diyalizde aşılama planı</b> · Prof. Dr. Ekrem KARA, RTEÜ Nefroloji BD · ${esc(d.ad||'')} · ${esc(d.age)} yaş · ${({HD:'Hemodiyaliz',PD:'Periton diyalizi',PRE:'Prediyaliz KBH'})[d.mod]} · ${new Date().toLocaleDateString('tr-TR')}</div>
+  <div class="card ink"><p class="kicker" style="color:#9CC9C3">İlk vizit</p><h2>Endike tüm inaktive aşılar aynı gün, farklı bölgelere</h2><p style="margin:0;color:#C9D4DE">Aynı kasa yapılacaksa enjeksiyon yerleri arasında yaklaşık 2,5 cm bırakılır.</p></div>
+  <div class="card" style="margin-top:14px"><p class="kicker">İlk 12 ay</p><div class="tl">${timeline(pl)}</div></div>
+  <div class="plan" style="margin-top:14px">${items}</div>
+  <div class="btns noprint"><button class="btn" id="save" type="button">Kaydet</button><button class="btn alt" id="pdf" type="button">Yazdır / PDF</button></div>`;
+  $('#save').onclick=()=>{const all=store.get();all.unshift({id:Date.now(),tarih:new Date().toISOString(),d,ozet:pl.filter(p=>!p.done&&!p.warn).map(p=>p.t+': '+p.when).join(' · ')});store.set(all);location.hash='#/hastalar'};
+  $('#pdf').onclick=()=>print();
+}
+
+V.hbv=()=>`
+<p class="kicker">Hepatit B</p><h1>Serolojik izlem algoritması</h1>
+<p class="lead">anti-HBs sonucunu girin; bir sonraki adım gösterilir.</p>
+<div class="grid g2">
+<div class="card">
+ <div class="step"><span class="num">1</span><div><b>Duyarlı hasta</b><br>HBsAg−, anti-HBc−, anti-HBs &lt;10</div></div>
+ <div class="step"><span class="num">2</span><div><b>Birinci seri</b><br>40 µg ya da adjuvanlı aşı</div></div>
+ <div class="step"><span class="num">3</span><div><b>anti-HBs</b><br>son dozdan 1–2 ay sonra</div></div>
+ <div class="step"><span class="num">4</span><div><b>İkinci tam seri</b> (&lt;10 ise)<br>adjuvanlı aşıya geçiş düşünülebilir</div></div>
+ <p class="note">Eşik: anti-HBs ≥10 mIU/mL koruyucu · Seri sınırı: en fazla iki tam seri · Alternatif hedef: Alman Nefroloji Derneği &gt;100 IU/L · HepB-CpG: 2 doz + anti-HBs; &lt;10 ise 2 doz daha (CDC) · PD ve ev HD: aynı aşı ve izlem.</p>
+</div>
+<div class="card teal">
+ <label for="h_s">Tamamlanan seri</label><select id="h_s"><option value="1">1 seri</option><option value="2">2 seri</option></select>
+ <label for="h_v">Seriden 1–2 ay sonra anti-HBs (mIU/mL)</label><input id="h_v" type="number" min="0" step="0.1" placeholder="ör. 6">
+ <div id="h_r"></div>
+</div></div>`;
+function hbvCalc(){const s=+$('#h_s').value, v=$('#h_v').value; const r=$('#h_r'); if(v===''){r.innerHTML='';return}
+  const n=+v; if(n>=10) r.innerHTML='<div class="res ok">Yanıtlı: yılda bir anti-HBs; &lt;10 olursa 1 rapel (sonrası test gerekmez). HBsAg izlemi gerekmez.</div>';
+  else if(s===1) r.innerHTML='<div class="res bad">İkinci tam seri önerilir; adjuvanlı aşıya geçiş düşünülebilir. Duyarlı olduğu sürece aylık HBsAg.</div>';
+  else r.innerHTML='<div class="res bad">Yanıtsız: üçüncü seri önerilmez; aylık HBsAg ile duyarlı hasta olarak izlenir; maruziyette HBIG değerlendirilir.</div>';}
+
+V.takvim=()=>`
+<p class="kicker">Tek bakışta</p><h1>Erişkin hemodiyaliz hastasında aşı takvimi</h1>
+<div class="card" style="overflow-x:auto"><table><thead><tr><th>Aşı</th><th>Kimlere</th><th>Şema</th><th>Tekrar / izlem</th></tr></thead><tbody>
+<tr><td><b>Hepatit B</b></td><td>Duyarlı tüm hastalar</td><td>40 µg, 3–4 doz</td><td>Yıllık anti-HBs</td></tr>
+<tr><td><b>İnfluenza</b></td><td>Herkes</td><td>Tek doz; ≥65 yaşta güçlendirilmiş</td><td>Her yıl</td></tr>
+<tr><td><b>Pnömokok</b></td><td>Herkes</td><td>PCV20 veya PCV21, tek doz</td><td>Önceki aşıya göre</td></tr>
+<tr><td><b>RSV</b></td><td>≥75 yaş; 50–74 yaşta diyaliz (Kanada: diyalizde ≥18)</td><td>Tek doz</td><td>Tekrar yok</td></tr>
+<tr><td><b>Zona (RZV)</b></td><td>≥50 yaş; immünsüpresyonda ≥19</td><td>2 doz, 2–6 ay arayla</td><td>Rapel yok</td></tr>
+<tr><td><b>COVID-19</b></td><td>Tüm erişkinler</td><td>Güncel formül; ≥65 yaşta 6 ay arayla 2 doz</td><td>Her sezon</td></tr>
+<tr><td><b>Tdap / Td</b></td><td>Herkes</td><td>Bir kez Tdap</td><td>10 yılda bir Td/Tdap</td></tr>
+<tr><td><b>HPV</b></td><td>≤26 yaş; 27–45 bireysel karar</td><td>İmmünsüpresyonda 3 doz</td><td>—</td></tr>
+<tr><td><b>Hepatit A</b></td><td>Karaciğer hastalığı, seyahat, HIV, diğer risk</td><td>2 doz, 0 ve 6–12. ay</td><td>—</td></tr>
+<tr><td><b>Meningokok</b></td><td>Aspleni, komplement inhibitörü</td><td>MenACWY ve MenB</td><td>Ürüne göre</td></tr>
+<tr><td><b>MMR, varisella</b></td><td>Seronegatif, immünsüprese olmayan</td><td>2 doz, ≥4 hafta arayla (canlı)</td><td>Transplanttan ≥4 hafta önce</td></tr>
+<tr><td><b>Canlı influenza (nazal)</b></td><td colspan="3"><span class="pill cu">KBH’de önerilmez</span></td></tr>
+</tbody></table></div>`;
+
+V.hastalar=()=>{const all=store.get();return `
+<p class="kicker">Bu cihazda</p><h1>Kayıtlı planlar</h1>
+<p class="lead">Kayıtlar yalnızca bu tarayıcıda saklanır; başka cihaza aktarılmaz.</p>
+${all.length?`<div class="card" style="overflow-x:auto"><table><thead><tr><th>Tarih</th><th>Hasta</th><th>Yaş / durum</th><th>Bekleyen</th><th></th></tr></thead><tbody>
+${all.map(r=>`<tr><td>${new Date(r.tarih).toLocaleDateString('tr-TR')}</td><td>${esc(r.d.ad||'—')}</td><td>${esc(r.d.age)} · ${esc(r.d.mod)}</td><td style="font-size:13px">${esc(r.ozet)}</td><td style="white-space:nowrap"><button class="btn alt" data-open="${r.id}" type="button">Aç</button> <button class="btn cu" data-del="${r.id}" type="button">Sil</button></td></tr>`).join('')}
+</tbody></table></div><div class="btns"><button class="btn alt" id="csv" type="button">CSV olarak indir</button></div>`:'<div class="card"><p class="empty">Henüz kayıt yok.</p></div>'}`};
+function bindHastalar(){
+  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const r=store.get().find(x=>x.id==b.dataset.open);if(r){draft=r.d;location.hash='#/plan'}});
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('Bu kayıt silinsin mi? Geri alınamaz.')){store.set(store.get().filter(x=>x.id!=b.dataset.del));route()}});
+  const c=$('#csv'); if(c) c.onclick=()=>{const rows=[['Tarih','Hasta','Yaş','Durum','Bekleyen']].concat(store.get().map(r=>[new Date(r.tarih).toLocaleDateString('tr-TR'),r.d.ad||'',r.d.age,r.d.mod,r.ozet]));
+    const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='diyalizde-asilama-kayitlar.csv';a.click();};
+}
+
+V.kaynak=()=>`
+<p class="kicker">Dayanak</p><h1>Kaynaklar</h1>
+<div class="card"><ol style="margin:0;padding-left:20px;line-height:1.7">
+<li>CDC. Recommendations for preventing transmission of infections among chronic hemodialysis patients. MMWR Recomm Rep 2001;50(RR-5):1–43.</li>
+<li>Schillie S ve ark. Prevention of hepatitis B virus infection in the United States: ACIP recommendations. MMWR Recomm Rep 2018;67(RR-1):1–31.</li>
+<li>CDC erişkin aşı takvimi (Temmuz 2025; 2026–27’de geçerli) ve genel uygulama kuralları.</li>
+<li>Grohskopf LA ve ark. MMWR 2025;74:500–7 (influenza).</li>
+<li>Kobayashi M ve ark. MMWR 2025;74:1–8 (pnömokok).</li>
+<li>Anderson TC ve ark. MMWR 2022;71:80–4 (rekombinant zoster).</li>
+<li>CDC RSV ve COVID-19 önerileri, 2025–2027; NACI. Updated guidance on RSV vaccines, 10 Nisan 2026.</li>
+<li>EASL HBV kılavuzu. J Hepatol 2025.</li>
+<li>Girndt M. Am J Kidney Dis 2026;87:841–51 · Sam R ve ark. Kidney Med 2024;6:100775 · Chancharoenthana W ve ark. Ren Fail 2025;47:2541873.</li>
+<li>Türkiye EKMUD Erişkin Bağışıklama Rehberi 2024–2025 · Klimik KBH aşı kontrol listesi 2026 · T.C. Sağlık Bakanlığı Böbrek Hastalıkları Önleme ve Kontrol Programı 2025–2030.</li>
+</ol></div>
+<div class="card cu" style="margin-top:14px"><p style="margin:0"><b>Hazırlayan:</b> Prof. Dr. Ekrem KARA, Recep Tayyip Erdoğan Üniversitesi Tıp Fakültesi, İç Hastalıkları Anabilim Dalı, Nefroloji Bilim Dalı.</p></div>`;
+
+/* ---------- router ---------- */
+function route(){
+  const r=(location.hash.replace('#/','')||'pano'); const k=V[r]?r:'pano';
+  $('#app').innerHTML=V[k]();
+  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#/'+k));
+  if(k==='plan'){const f=$('#f');f.addEventListener('input',renderPlan);f.addEventListener('change',renderPlan);renderPlan()}
+  if(k==='hbv'){$('#h_s').onchange=hbvCalc;$('#h_v').oninput=hbvCalc}
+  if(k==='hastalar') bindHastalar();
+  scrollTo(0,0);
+}
+applyTh(); addEventListener('hashchange',route); route();
+if('serviceWorker' in navigator && location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+<noscript>Bu uygulama JavaScript gerektirir.</noscript>
+</body>
+</html>
