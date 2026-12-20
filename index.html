@@ -268,7 +268,7 @@ function buildPlan(d){
     else add({k:'RZV',t:'Rekombinant zoster aşısı (RZV)',c:C.g,what:age>=50?'≥50 yaş.':'≥19 yaş, immünsüpresif tedavi.',how:'2 doz, 2–6 ay arayla (en kısa aralık 4 hafta); rapel önerilmez. Önceden zona geçirmiş olmak aşıyı ertelemez.',when:'0. ay + 2–6 ay',m:[0],win:[2,6]});
   }
   // COVID-19
-  add({k:'COV',t:'COVID-19',c:C.ink,what:age>=65?'≥65 yaş.':'Erişkin.',how:'Güncel (2026–27) formül. AAFP ve IDSA: tüm erişkinlere 1 doz'+(age>=65?', ≥65 yaşta 6 ay sonra 2. doz':'')+'. CDC/ACIP (Eylül 2025, 2026–27’de geçerli): bireysel karar.'+(d.immuno?' Orta-ağır immünsüpresyonda ek dozlar için CDC immünsüprese şemasına bakılır.':''),when:age>=65?'0. ve 6. ay':'Her sezon',m:age>=65?[0,6]:[0]});
+  add({k:'COV',t:'COVID-19',c:C.ink,what:age>=65?'≥65 yaş.':'Erişkin.',how:'Güncel (2026–27) formül; CDC (Eylül 2026): tüm erişkinlere 1 doz'+(age>=65?', ≥65 yaşta 6 ay sonra 2. doz':'')+'. ACIP’in 2025 “bireysel karar” oyu Mart 2026’da mahkeme kararıyla durduruldu; AAFP ve IDSA önerileri aynı yönde.'+(d.immuno?' Orta-ağır immünsüpresyonda CDC immünsüprese şeması (ek dozlar) uygulanır.':''),when:age>=65?'0. ve 6. ay':'Her sezon',m:age>=65?[0,6]:[0]});
   // Tdap/Td
   if(d.tdap==='none') add({k:'TD',t:'Tetanoz, difteri, boğmaca',c:C.mut,what:'Temel seri yapılmamış, eksik ya da bilinmiyor.',how:'Tdap; ≥4 hafta sonra Td/Tdap; 6–12 ay sonra Td/Tdap. Sonra 10 yılda bir.',when:'0, 1, 7. ay',m:[0,1,7]});
   else if(d.tdap==='no') add({k:'TD',t:'Tetanoz, difteri, boğmaca',c:C.mut,what:'Temel seri tam, erişkinde Tdap yapılmamış.',how:'Bir kez Tdap; sonra 10 yılda bir Td/Tdap.',when:'0. ay',m:[0]});
@@ -317,7 +317,7 @@ V.pano=()=>`
  <div class="card"><p class="kicker">İnfluenza</p><div class="big">Her yıl</div><p>≥65 yaşta güçlendirilmiş aşı; Eylül–Ekim tercih edilir.</p></div>
  <div class="card"><p class="kicker">Pnömokok</p><div class="big">PCV20/21</div><p>Tek doz; önceki aşılamaya göre seçim.</p></div>
  <div class="card cu"><p class="kicker" style="color:var(--cu)">RSV</p><div class="big" style="color:var(--cu)">Tek doz</div><p>≥75 yaş; 50–74 yaşta diyaliz hastası (ABD). Kanada: diyalizde ≥18.</p></div>
- <div class="card"><p class="kicker">Zona · COVID-19</p><div class="big">RZV · 2026–27</div><p>RZV ≥50 yaş, 2 doz (2–6 ay arayla). COVID-19 güncel formül; AAFP/IDSA: ≥65 yaşta 6 ay arayla 2 doz.</p></div>
+ <div class="card"><p class="kicker">Zona · COVID-19</p><div class="big">RZV · 2026–27</div><p>RZV ≥50 yaş, 2 doz (2–6 ay arayla). COVID-19 güncel formül; ≥65 yaşta 6 ay arayla 2 doz (CDC).</p></div>
 </div>
 <div class="card" style="margin-top:16px"><p class="kicker">Uygulama</p>
 <div class="grid g2"><div><div class="step"><span class="num">1</span><div>Deltoid kasına intramüsküler; fistülsüz kol tercih edilebilir.</div></div><div class="step"><span class="num">2</span><div>23 G veya ince iğne, en az 2 dk bası; heparin dozuna göre zamanlama.</div></div></div>
@@ -415,7 +415,7 @@ V.takvim=()=>`
 <tr><td><b>Pnömokok</b></td><td>Herkes</td><td>PCV20 veya PCV21, tek doz</td><td>Önceki aşıya göre</td></tr>
 <tr><td><b>RSV</b></td><td>≥75 yaş; 50–74 yaşta diyaliz ya da orta-ağır immünsüpresyon (Kanada: diyalizde ≥18)</td><td>Tek doz</td><td>Tekrar yok</td></tr>
 <tr><td><b>Zona (RZV)</b></td><td>≥50 yaş; immünsüpresyonda ≥19</td><td>2 doz, 2–6 ay arayla</td><td>Rapel yok</td></tr>
-<tr><td><b>COVID-19</b></td><td>Tüm erişkinler (AAFP/IDSA); CDC: bireysel karar</td><td>Güncel formül; ≥65 yaşta 6 ay arayla 2 doz</td><td>Her sezon</td></tr>
+<tr><td><b>COVID-19</b></td><td>Tüm erişkinler (CDC, Eylül 2026)</td><td>Güncel formül; ≥65 yaşta 6 ay arayla 2 doz</td><td>Her sezon</td></tr>
 <tr><td><b>Tdap / Td</b></td><td>Herkes</td><td>Bir kez Tdap; temel seri yoksa 3 doz (0, 1, 6–12. ay)</td><td>10 yılda bir Td/Tdap</td></tr>
 <tr><td><b>HPV</b></td><td>≤26 yaş; 27–45 ortak karar</td><td>≥15 yaşta başlayanlarda ve immünsüpresyonda 3 doz</td><td>—</td></tr>
 <tr><td><b>Hepatit A</b></td><td>Karaciğer hastalığı, seyahat, HIV, diğer risk</td><td>2 doz, 0 ve 6–12 (Vaqta 6–18). ay</td><td>—</td></tr>
