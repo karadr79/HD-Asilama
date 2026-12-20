@@ -152,8 +152,12 @@ footer{max-width:1200px;margin:0 auto;padding:0 20px 30px;font-size:12.5px;color
 .mut{color:var(--mut);font-weight:400}.dates{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
 ul.today{margin:6px 0 0;padding-left:20px;color:#fff;columns:2 220px}ul.today li{margin:2px 0}
 .pcard{display:none}
-@media print{body.pc .planwrap>form,body.pc #out>*:not(.pcard),body.pc main>.kicker,body.pc main>h1,body.pc main>.lead,body.pc .exbox,body.pc footer{display:none!important}
- body.pc .planwrap{display:block!important} body.pc .pcard{display:block;max-width:760px}.pcard table{width:100%;border-collapse:collapse}.pcard th,.pcard td{border:1px solid #999;padding:6px 8px;font-size:12.5px;text-align:left}.pcard td:nth-child(3){min-width:110px}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .planwrap>form,.planwrap>.exbox,main>.exbox,body.pp main>.kicker,body.pp main>h1,body.pp main>.lead,body.pp footer,.suite,#out .btns{display:none!important}
+ .planwrap{display:block!important}#out{margin:0}.tl svg{min-width:0}.item{break-inside:avoid}.card.ink{break-inside:avoid}
+ @page{margin:14mm}
+ body.pc .planwrap>form,body.pc #out>*:not(.pcard),body.pc main>.kicker,body.pc main>h1,body.pc main>.lead,body.pc .exbox,body.pc footer{display:none!important}
+ body.pc .planwrap{display:block!important} body.pc .pcard{display:block;max-width:100%}.pcard table{width:100%;border-collapse:collapse;table-layout:fixed}.pcard th:nth-child(1){width:34%}.pcard th:nth-child(2){width:22%}.pcard th:nth-child(3){width:20%}.pcard{padding:0 2px 2px 1px}.pcard table{border-collapse:separate!important;border-spacing:0}.pcard th,.pcard td{border-width:0 1px 1px 0!important}.pcard tr>*:first-child{border-left-width:1px!important}.pcard thead th{border-top-width:1px!important}.pcard th,.pcard td{border:1px solid #999!important}.pcard th,.pcard td{border:1px solid #999;padding:6px 8px;font-size:12.5px;text-align:left}.pcard td:nth-child(3){min-width:110px}}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.g4{grid-template-columns:minmax(0,1fr)}}
 .g4 .card{display:flex;flex-direction:column}.g4 .card .cites{margin-top:auto;padding-top:8px}
 .cites{margin:8px 0 0;font-size:12px;color:var(--mut)}
@@ -221,6 +225,29 @@ const REFS=[
 ];
 const SRC={HBV:[1,2,13,14],FLU:[5,3],PNO:[6,3],RSV:[7,3,10],RZV:[8,3],COV:[9,3],TD:[3],HPV:[3],HPA:[3],MEN:[3],MMR:[3,4],LAIV:[5]};
 const cite=k=>(SRC[k]||[]).map(n=>`<a class="ref" href="#/kaynak" title="${esc(REFS[n-1].t)}">${n}</a>`).join('');
+
+/* Yazdırma: tarayıcıda sayfa içi; ana ekran uygulamasında (print() desteklenmez) ayrı sekmede */
+const STANDALONE=(()=>{try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches}catch(e){return false}})();
+function printDoc(mode){
+  const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');
+  const out=$('#out'); let body;
+  if(mode==='pc') body=out.querySelector('.pcard').outerHTML.replace('class="pcard"','class="pcard show"');
+  else body=[...out.children].filter(e=>!e.matches('.btns,.pcard')).map(e=>e.outerHTML).join('');
+  const t=mode==='pc'?'Aşı kartım':'Diyalizde aşılama planı';
+  return `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t}</title><style>${css}
+body{background:#fff;padding:16px}.pcard.show{display:block!important;max-width:760px}.pcard.show table{width:100%;border-collapse:collapse;table-layout:fixed}.pcard.show th,.pcard.show td{border:1px solid #999;padding:6px 8px;font-size:13px;text-align:left;overflow-wrap:normal;hyphens:auto}.pcard.show th:nth-child(1){width:34%}.pcard.show th:nth-child(2){width:24%}.pcard.show th:nth-child(3){width:20%}.pcard th,.pcard td{border:1px solid #999!important}.pcard th{letter-spacing:.3px}@media(max-width:520px){.pcard.show th,.pcard.show td{font-size:12px;padding:5px 6px}.pcard.show th{text-transform:none;letter-spacing:0}.pcard.show th:nth-child(1){width:31%}.pcard.show th:nth-child(2){width:27%}.pcard.show th:nth-child(3){width:24%}}.printhead{display:block}.ptool{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px;font:14px var(--sans)}@media print{.ptool{display:none}}</style></head>
+<body class="${mode}"><div class="ptool"><button class="btn" onclick="print()">Yazdır / PDF</button><span class="mut">iPhone/iPad: Paylaş → Yazdır; PDF için önizlemeyi iki parmakla büyütün.</span></div><main>${body}</main><script>addEventListener('load',()=>setTimeout(()=>{try{print()}catch(e){}},300))<\/script></body></html>`;
+}
+function doPrint(mode){
+  if(STANDALONE){
+    const w=window.open(URL.createObjectURL(new Blob([printDoc(mode)],{type:'text/html'})),'_blank');
+    if(w) return;
+  }
+  const off=()=>{document.body.classList.remove('pc','pp');removeEventListener('afterprint',off)};
+  document.body.classList.remove('pc','pp'); document.body.classList.add(mode);
+  addEventListener('afterprint',off);
+  requestAnimationFrame(()=>setTimeout(()=>print(),50));
+}
 let draft=null;
 const TODAY=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function addM(iso,m){const [y,mo,da]=iso.split('-').map(Number);const whole=Math.floor(m);const d=new Date(y,mo-1+whole,da);if(d.getDate()!==da)d.setDate(0);if(m>whole)d.setDate(d.getDate()+Math.round((m-whole)*30));return d}
@@ -423,9 +450,9 @@ function renderPlan(){
     if(!p.m||!p.m.length) return [`<tr><td>${esc(nm)}</td><td>${esc(p.when)}</td><td></td><td></td></tr>`];
     return p.m.map((m,i)=>`<tr><td>${esc(nm)}${p.m.length>1?' · '+(i+1)+'. doz':''}</td><td>${fd(addM(st,m))}</td><td></td><td>${p.win&&i===0?'2. doz: 2–6 ay sonra':''}</td></tr>`).concat((p.test||[]).map(m=>`<tr><td>Kan testi: anti-HBs</td><td>${fd(addM(st,m))}</td><td></td><td>Sonuç: ______</td></tr>`))}).join('')}
   </tbody></table><p class="note">Bu kartı diyaliz merkezine, doktor ve eczane ziyaretlerine getirin. Prof. Dr. Ekrem KARA · RTEÜ Nefroloji BD.</p></div>`;
-  $('#kart').onclick=()=>{document.body.classList.add('pc');print();setTimeout(()=>document.body.classList.remove('pc'),500)};
+  $('#kart').onclick=()=>doPrint('pc');
   $('#save').onclick=()=>{const all=store.get();all.unshift({id:Date.now(),tarih:new Date().toISOString(),d,ozet:pl.filter(p=>!p.done&&!p.warn).map(p=>p.t+': '+p.when).join(' · ')});store.set(all);location.hash='#/hastalar'};
-  $('#pdf').onclick=()=>print();
+  $('#pdf').onclick=()=>doPrint('pp');
 }
 
 V.hbv=()=>`
