@@ -154,6 +154,16 @@ ul.today{margin:6px 0 0;padding-left:20px;color:#fff;columns:2 220px}ul.today li
 .pcard{display:none}
 @media print{body.pc .planwrap>form,body.pc #out>*:not(.pcard),body.pc main>.kicker,body.pc main>h1,body.pc main>.lead,body.pc .exbox,body.pc footer{display:none!important}
  body.pc .planwrap{display:block!important} body.pc .pcard{display:block;max-width:760px}.pcard table{width:100%;border-collapse:collapse}.pcard th,.pcard td{border:1px solid #999;padding:6px 8px;font-size:12.5px;text-align:left}.pcard td:nth-child(3){min-width:110px}}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.g4{grid-template-columns:minmax(0,1fr)}}
+.g4 .card{display:flex;flex-direction:column}.g4 .card .cites{margin-top:auto;padding-top:8px}
+.cites{margin:8px 0 0;font-size:12px;color:var(--mut)}
+a.ref{display:inline-block;min-width:20px;margin-left:4px;padding:0 6px;border-radius:6px;background:var(--teal-bg);color:var(--teal);font-size:11.5px;font-weight:700;text-align:center;text-decoration:none}
+.tscroll{overflow-x:auto}table.evt td,table.cls td{font-size:14px}table.evt td.sig b{color:#9B1C1C}table.evt td.ns b{color:var(--mut)}
+.sigpill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}.sigpill.s{background:#F6E3E3;color:#9B1C1C}.sigpill.n{background:var(--bar);color:var(--mut)}
+table.cls tr.pos td{background:var(--cu-bg)}table.cls td:nth-child(-n+3){text-align:center;font-weight:700;width:80px}
+ol.refs{margin:0;padding-left:26px;line-height:1.6}ol.refs li{margin:0 0 6px}ol.refs li.rg{list-style:none;margin:14px 0 6px -26px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;font-weight:800;color:var(--teal)}ol.refs li.rg:first-child{margin-top:0}ol.refs a{color:var(--teal);overflow-wrap:anywhere}.card.teal a.ref{background:var(--card)}
+[data-theme=dark] .sigpill.s{background:#3A1A1A;color:#F2A3A3}[data-theme=dark] table.evt td.sig b{color:#F2A3A3}
+@media(max-width:700px){table.evt thead{display:none}table.evt,table.evt tbody{display:block}table.evt tr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 2px;border-bottom:1px solid var(--line)}table.evt tr:nth-child(odd) td{background:none}table.evt td{border:0;padding:0;font-size:14px}table.evt td:nth-child(1){grid-column:1/-1}table.evt td:nth-child(2){grid-column:1/-1}table.evt td:nth-child(3),table.evt td:nth-child(4){grid-column:1/-1;color:var(--mut)}table.evt td:nth-child(5){align-self:center}table.evt td:nth-child(6){align-self:center;justify-self:end}}
 .appgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.applnk{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit}.applnk b{color:var(--teal,#0F6B68)}.applnk span{font-size:.9em;opacity:.8}.applnk:hover{border-color:var(--teal,#0F6B68)}
 </style>
 </head>
@@ -166,11 +176,11 @@ ul.today{margin:6px 0 0;padding-left:20px;color:#fff;columns:2 220px}ul.today li
     <div class="status"><span class="net"><span class="dot" id="netdot"></span><span id="nettxt">Çevrimiçi</span><span class="netx">· veriler cihazda</span></span><div class="theme" role="group" aria-label="Tema"><button type="button" data-th="light">Açık</button><button type="button" data-th="dark">Koyu</button><button type="button" data-th="auto">Otomatik</button></div></div>
   </div>
   <nav class="tabs" id="tabs">
-    <a href="#/pano">Pano</a><a href="#/plan">Hasta planı</a><a href="#/hbv">Hepatit B</a><a href="#/takvim">Takvim</a><a href="#/hastalar">Kayıtlar</a><a href="#/kaynak">Kaynaklar</a>
+    <a href="#/pano">Pano</a><a href="#/plan">Hasta planı</a><a href="#/hbv">Hepatit B</a><a href="#/takvim">Takvim</a><a href="#/kanit">Kanıt</a><a href="#/hastalar">Kayıtlar</a><a href="#/kaynak">Kaynaklar</a>
   </nav>
 </header>
 <main id="app"></main>
-<footer><p>Prof. Dr. Ekrem KARA · RTEÜ Tıp Fakültesi, Nefroloji BD. Bu uygulama karar destek amaçlıdır; nihai karar klinisyene aittir. Öneriler CDC/ACIP erişkin aşı takvimi, CDC hemodiyaliz enfeksiyon kontrolü önerileri, EASL 2025, KDIGO, NACI 2026 ve ulusal önerilere (EKMUD, Klimik) dayanır. Ürün erişimi ve geri ödeme için TİTCK ve SUT güncel durumu doğrulanmalıdır. Kayıtlar yalnızca bu cihazın tarayıcısında saklanır.</p></footer>
+<footer><p>Prof. Dr. Ekrem KARA · RTEÜ Tıp Fakültesi, Nefroloji BD. Bu uygulama karar destek amaçlıdır; nihai karar klinisyene aittir. Öneriler CDC/ACIP erişkin aşı takvimi, CDC hemodiyaliz enfeksiyon kontrolü önerileri, EASL 2025, KDIGO, NACI 2026 ve ulusal önerilere (EKMUD, Klimik) dayanır. Ürün erişimi ve geri ödeme için TİTCK ve SUT güncel durumu doğrulanmalıdır. Kayıtlar yalnızca bu cihazın tarayıcısında saklanır. Sürüm 1.2 · içerik Aralık 2026.</p></footer>
 
 <script>
 'use strict';
@@ -181,6 +191,36 @@ const store={
   get(){try{return JSON.parse(localStorage.getItem('hdasi.kayit')||'[]')}catch(e){return []}},
   set(v){try{localStorage.setItem('hdasi.kayit',JSON.stringify(v))}catch(e){alert('Kayıt yapılamadı: tarayıcı depolaması kullanılamıyor.')}}
 };
+
+const REFS=[
+ {g:'Kılavuzlar ve resmi öneriler',t:'Centers for Disease Control and Prevention. Recommendations for preventing transmission of infections among chronic hemodialysis patients. MMWR Recomm Rep. 2001;50(RR-5):1–43.',u:'https://pubmed.ncbi.nlm.nih.gov/11349873/'},
+ {g:'',t:'Schillie S, Vellozzi C, Reingold A, ve ark. Prevention of hepatitis B virus infection in the United States: recommendations of the Advisory Committee on Immunization Practices. MMWR Recomm Rep. 2018;67(RR-1):1–31.',u:'https://doi.org/10.15585/mmwr.rr6701a1'},
+ {g:'',t:'Centers for Disease Control and Prevention. Adult immunization schedule and notes, United States, 2025 (2026–27 sezonunda geçerli).',u:'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html'},
+ {g:'',t:'Centers for Disease Control and Prevention. General best practice guidelines for immunization: timing and spacing; special situations.',u:'https://www.cdc.gov/vaccines/hcp/imz-best-practices/timing-spacing-immunobiologics.html'},
+ {g:'',t:'Grohskopf LA, ve ark. Prevention and control of seasonal influenza with vaccines: recommendations of the ACIP — United States, 2025–26. MMWR. 2025;74:500–7.',u:'https://doi.org/10.15585/mmwr.mm7432a2'},
+ {g:'',t:'Kobayashi M, ve ark. Pneumococcal vaccine for adults aged ≥19 years: recommendations of the ACIP. MMWR Recomm Rep. 2023;72(RR-3):1–39; MMWR. 2025;74:1–8.',u:'https://doi.org/10.15585/mmwr.rr7203a1'},
+ {g:'',t:'Britton A, ve ark. Use of respiratory syncytial virus vaccines in adults aged ≥60 years: updated recommendations of the ACIP. MMWR. 2024;73:696–702.',u:'https://doi.org/10.15585/mmwr.mm7332e1'},
+ {g:'',t:'Anderson TC, ve ark. Use of recombinant zoster vaccine in immunocompromised adults aged ≥19 years: recommendations of the ACIP. MMWR. 2022;71:80–4.',u:'https://doi.org/10.15585/mmwr.mm7103a2'},
+ {g:'',t:'Centers for Disease Control and Prevention. Interim clinical considerations for use of COVID-19 vaccines, 2026–2027 (Eylül 2026).',u:'https://www.cdc.gov/vaccines/covid-19/clinical-considerations/covid-19-vaccines-us.html'},
+ {g:'',t:'National Advisory Committee on Immunization (NACI). Updated guidance on respiratory syncytial virus vaccines for older adults and adults at high risk. 10 Nisan 2026.',u:''},
+ {g:'',t:'European Association for the Study of the Liver. EASL clinical practice guidelines on the management of hepatitis B virus infection. J Hepatol. 2025.',u:'https://doi.org/10.1016/j.jhep.2025.03.018'},
+ {g:'',t:'Türkiye EKMUD Erişkin Bağışıklama Rehberi 2024–2025 · Klimik Derneği KBH aşı kontrol listesi 2026 · T.C. Sağlık Bakanlığı Türkiye Böbrek Hastalıkları Önleme ve Kontrol Programı 2025–2030.',u:''},
+ {g:'Derlemeler',t:'Girndt M. Vaccinations to prevent infections in adult individuals with CKD and after kidney transplantation: a review. Am J Kidney Dis. 2026;87:841–51.',u:'https://doi.org/10.1053/j.ajkd.2025.10.021'},
+ {g:'',t:'Sam R, Rankin L, Ulasi I, ve ark. Vaccination for patients receiving dialysis. Kidney Med. 2024;6:100775.',u:'https://doi.org/10.1016/j.xkme.2023.100775'},
+ {g:'',t:'Chancharoenthana W, ve ark. Optimizing hepatitis B vaccination in chronic kidney disease. Ren Fail. 2025;47:2541873.',u:'https://doi.org/10.1080/0886022X.2025.2541873'},
+ {g:'Klinik çalışmalar',t:'Tong NK, Beran J, Kee SA, ve ark. Immunogenicity and safety of an adjuvanted hepatitis B vaccine in pre-hemodialysis and hemodialysis patients. Kidney Int. 2005;68:2298–303.',u:'https://doi.org/10.1111/j.1523-1755.2005.00689.x'},
+ {g:'',t:'Janssen RS, Mangoo-Karim R, Pergola PE, ve ark. Immunogenicity and safety of HBsAg-1018 compared with a licensed hepatitis B vaccine in patients with chronic kidney disease. Vaccine. 2013;31:5306–13.',u:'https://doi.org/10.1016/j.vaccine.2013.05.067'},
+ {g:'',t:'Kittrakulrat J, ve ark. A randomized controlled study of accelerated versus standard hepatitis B vaccination in patients with advanced CKD. Kidney Int Rep. 2024;9:853–62.',u:'https://doi.org/10.1016/j.ekir.2024.01.014'},
+ {g:'',t:'Manley HJ, Aweh G, Frament J, ve ark. A real world comparison of HepB (Engerix-B) and HepB-CpG (Heplisav-B) vaccine seroprotection in patients receiving maintenance dialysis. Nephrol Dial Transplant. 2023;38:447–54.',u:'https://doi.org/10.1093/ndt/gfac039'},
+ {g:'',t:'Girndt M, Plüer M, Dellanna F, ve ark. Booster dose of HepB-CpG compared with HepB-Eng and HepB-AS04 in adults receiving hemodialysis (HBV-18). Hum Vaccin Immunother. 2022;18:2136912.',u:'https://doi.org/10.1080/21645515.2022.2136912'},
+ {g:'',t:'Davis JW, ve ark. Relative effectiveness of influenza vaccines in older adults receiving hemodialysis. J Am Soc Nephrol. 2026;37:1979–91.',u:'https://doi.org/10.1681/ASN.0000001099'},
+ {g:'',t:'Lassen MCH, ve ark. RSV prefusion F vaccine and hospitalization in older adults (DAN-RSV). N Engl J Med. 2026;394:138–51.',u:'https://doi.org/10.1056/NEJMoa2509810'},
+ {g:'',t:'Martino FK, ve ark. Clinical impact of RSV vaccination in hemodialysis patients. Adv Respir Med. 2026;94.',u:'https://doi.org/10.3390/arm94040045'},
+ {g:'',t:'Gilbertson DT, ve ark. The association of pneumococcal vaccination with hospitalization and mortality in hemodialysis patients. Nephrol Dial Transplant. 2011;26:2934–9.',u:'https://doi.org/10.1093/ndt/gfq853'},
+ {g:'',t:'Puri S, ve ark. Vaccination gaps in incident hemodialysis patients: a prospective, cross-sectional study. World J Nephrol. 2026;15:114748.',u:'https://doi.org/10.5527/wjn.v15.i1.114748'}
+];
+const SRC={HBV:[1,2,13,14],FLU:[5,3],PNO:[6,3],RSV:[7,3,10],RZV:[8,3],COV:[9,3],TD:[3],HPV:[3],HPA:[3],MEN:[3],MMR:[3,4],LAIV:[5]};
+const cite=k=>(SRC[k]||[]).map(n=>`<a class="ref" href="#/kaynak" title="${esc(REFS[n-1].t)}">${n}</a>`).join('');
 let draft=null;
 const TODAY=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function addM(iso,m){const [y,mo,da]=iso.split('-').map(Number);const whole=Math.floor(m);const d=new Date(y,mo-1+whole,da);if(d.getDate()!==da)d.setDate(0);if(m>whole)d.setDate(d.getDate()+Math.round((m-whole)*30));return d}
@@ -311,13 +351,15 @@ const V={};
 V.pano=()=>`
 <p class="kicker">Hemodiyalizde aşılama</p><h1>Hangi aşılar? Hangi aralıklarla?</h1>
 <p class="lead">Kılavuz önerilerine dayalı, çevrimdışı çalışan karar destek uygulaması. Hastaya özel plan için <a href="#/plan">Hasta planı</a> sekmesini kullanın.</p>
-<div class="grid g3">
- <div class="card teal"><p class="kicker">İlk vizit</p><div class="big">Aynı gün</div><p>Endike tüm inaktive aşılar aynı gün, farklı enjeksiyon bölgelerine yapılabilir.</p></div>
- <div class="card"><p class="kicker">Hepatit B</p><div class="big">40 µg</div><p>0-1-2-6. ay; seriden 1–2 ay sonra anti-HBs, sonra yılda bir. En fazla iki tam seri.</p></div>
- <div class="card"><p class="kicker">İnfluenza</p><div class="big">Her yıl</div><p>≥65 yaşta güçlendirilmiş aşı; Eylül–Ekim tercih edilir.</p></div>
- <div class="card"><p class="kicker">Pnömokok</p><div class="big">PCV20/21</div><p>Tek doz; önceki aşılamaya göre seçim.</p></div>
- <div class="card cu"><p class="kicker" style="color:var(--cu)">RSV</p><div class="big" style="color:var(--cu)">Tek doz</div><p>≥75 yaş; 50–74 yaşta diyaliz hastası (ABD). Kanada: diyalizde ≥18.</p></div>
- <div class="card"><p class="kicker">Zona · COVID-19</p><div class="big">RZV · 2026–27</div><p>RZV ≥50 yaş, 2 doz (2–6 ay arayla). COVID-19 güncel formül; ≥65 yaşta 6 ay arayla 2 doz (CDC).</p></div>
+<div class="grid g4">
+ <div class="card teal"><p class="kicker">İlk vizit</p><div class="big">Aynı gün</div><p>Endike tüm inaktive aşılar aynı gün, farklı enjeksiyon bölgelerine yapılabilir.</p><p class="cites">Kaynak ${cite('MMR')}</p></div>
+ <div class="card "><p class="kicker">Hepatit B</p><div class="big">40 µg</div><p>0-1-2-6. ay; seriden 1–2 ay sonra anti-HBs, sonra yılda bir. En fazla iki tam seri.</p><p class="cites">Kaynak ${cite('HBV')}</p></div>
+ <div class="card "><p class="kicker">İnfluenza</p><div class="big">Her yıl</div><p>≥65 yaşta güçlendirilmiş aşı; Eylül–Ekim tercih edilir.</p><p class="cites">Kaynak ${cite('FLU')}</p></div>
+ <div class="card "><p class="kicker">Pnömokok</p><div class="big">PCV20/21</div><p>Tek doz konjuge aşı; önceki aşılamaya göre seçim.</p><p class="cites">Kaynak ${cite('PNO')}</p></div>
+ <div class="card cu"><p class="kicker" style="color:var(--cu)">RSV</p><div class="big" style="color:var(--cu)">Tek doz</div><p>≥75 yaş; 50–74 yaşta diyaliz hastası (ABD). Kanada: diyalizde ≥18.</p><p class="cites">Kaynak ${cite('RSV')}</p></div>
+ <div class="card "><p class="kicker">Zona (RZV)</p><div class="big">2 doz</div><p>≥50 yaş; immünsüpresyonda ≥19. İkinci doz 2–6 ay sonra; rapel yok.</p><p class="cites">Kaynak ${cite('RZV')}</p></div>
+ <div class="card "><p class="kicker">COVID-19</p><div class="big">Her sezon</div><p>Güncel formül, tüm erişkinlere; ≥65 yaşta 6 ay arayla 2 doz.</p><p class="cites">Kaynak ${cite('COV')}</p></div>
+ <div class="card "><p class="kicker">Tdap / Td</p><div class="big">10 yılda bir</div><p>Bir kez Tdap; temel seri yoksa 3 doz (0, 1, 6–12. ay).</p><p class="cites">Kaynak ${cite('TD')}</p></div>
 </div>
 <div class="card" style="margin-top:16px"><p class="kicker">Uygulama</p>
 <div class="grid g2"><div><div class="step"><span class="num">1</span><div>Deltoid kasına intramüsküler; fistülsüz kol tercih edilebilir.</div></div><div class="step"><span class="num">2</span><div>23 G veya ince iğne, en az 2 dk bası; heparin dozuna göre zamanlama.</div></div></div>
@@ -367,7 +409,7 @@ function renderPlan(){
   const pl=buildPlan(d);
   const st=d.start||TODAY();
   const dts=p=>(p.done||p.warn||!p.m||!p.m.length)?'':`<p class="dates">${p.m.map((m,i)=>`<span class="pill">${p.m.length>1?(i+1)+'. doz ':''}${fd(addM(st,m))}</span>`).join(' ')}${(p.test||[]).map(m=>`<span class="pill cu">anti-HBs ${fd(addM(st,m))}</span>`).join(' ')}</p>`;
-  const items=pl.map(p=>`<div class="item ${p.done?'done':''} ${p.warn?'warn':''}"><span class="sw" style="background:${col(p.c)}"></span><div><h3>${esc(p.t)}</h3><p><b>${esc(p.what)}</b></p><p>${esc(p.how)}</p>${dts(p)}</div><div class="when"><span class="pill ${p.done?'gr':p.warn?'cu':''}">${esc(p.when)}</span></div></div>`).join('');
+  const items=pl.map(p=>`<div class="item ${p.done?'done':''} ${p.warn?'warn':''}"><span class="sw" style="background:${col(p.c)}"></span><div><h3>${esc(p.t)}</h3><p><b>${esc(p.what)}</b></p><p>${esc(p.how)}</p>${dts(p)}${SRC[p.k]?`<p class="cites">Kaynak ${cite(p.k)}</p>`:''}</div><div class="when"><span class="pill ${p.done?'gr':p.warn?'cu':''}">${esc(p.when)}</span></div></div>`).join('');
   $('#out').innerHTML=`<div class="printhead"><b>Diyalizde aşılama planı</b> · Prof. Dr. Ekrem KARA, RTEÜ Nefroloji BD · ${esc(d.ad||'')} · ${esc(d.age)} yaş · ${({HD:'Hemodiyaliz',PD:'Periton diyalizi',PRE:'Prediyaliz KBH'})[d.mod]} · ${new Date().toLocaleDateString('tr-TR')}</div>
   <div class="card ink"><p class="kicker" style="color:#9CC9C3">İlk vizit</p><h2>${esc(fd(addM(st,0)))} · ilk vizitte yapılacaklar</h2>${(()=>{const t=pl.filter(p=>!p.done&&!p.warn&&((p.m&&p.m[0]===0)||p.season));return t.length?`<ul class="today">${t.map(p=>`<li>${esc(p.k==='HBV'?(p.t.includes('rapel')?'Hepatit B rapel dozu':'Hepatit B serisinin 1. dozu'):p.k==='FLU'?'İnfluenza (sezondaysa)':p.t)}</li>`).join('')}</ul>`:'<p style="color:#C9D4DE">İlk vizitte yapılacak aşı yok; izlem ve testlere bakın.</p>'})()}<p style="margin:8px 0 0;color:#C9D4DE">Endike inaktive aşılar aynı gün, farklı bölgelere yapılabilir; aynı kasa yapılacaksa enjeksiyon yerleri arasında yaklaşık 2,5 cm bırakılır. Dozlar arası süre uzarsa seri yeniden başlatılmaz.</p></div>
   <div class="card" style="margin-top:14px"><p class="kicker">İlk 12 ay</p><div class="tl">${timeline(pl)}</div></div>
@@ -387,22 +429,30 @@ function renderPlan(){
 }
 
 V.hbv=()=>`
-<p class="kicker">Hepatit B</p><h1>Serolojik izlem algoritması</h1>
-<p class="lead">anti-HBs sonucunu girin; bir sonraki adım gösterilir.</p>
+<p class="kicker">Hepatit B</p><h1>Seroloji sınıflaması ve izlem</h1>
+<p class="lead">Diyaliz başlangıcında üçlü panel (HBsAg, total anti-HBc, anti-HBs) ile hasta sınıflanır; duyarlı hastada aşı yanıtı anti-HBs ile izlenir.</p>
+<div class="card" style="margin-bottom:16px"><p class="kicker">Üçlü panele göre sınıflama ve izlem</p><div class="tscroll"><table class="cls">
+<thead><tr><th>HBsAg</th><th>Total anti-HBc</th><th>anti-HBs</th><th>Yorum</th><th>Yaklaşım</th></tr></thead><tbody>
+<tr><td>−</td><td>−</td><td>&lt;10</td><td><b>Duyarlı</b></td><td>Aşı serisi; duyarlı olduğu sürece aylık HBsAg</td></tr>
+<tr><td>−</td><td>−</td><td>≥10</td><td><b>Aşıyla bağışık</b></td><td>Yıllık anti-HBs; &lt;10 olursa 1 rapel. HBsAg izlemi gerekmez</td></tr>
+<tr><td>−</td><td>+</td><td>≥10</td><td><b>Doğal bağışık</b></td><td>Aşı ve rutin izlem testi gerekmez</td></tr>
+<tr><td>−</td><td>+</td><td>&lt;10</td><td><b>İzole anti-HBc</b></td><td>Testi tekrarla, IgM anti-HBc; IgM negatifse aşı serisi, yanıt yoksa HBV DNA; IgM pozitifse 4–6 ay sonra anti-HBs</td></tr>
+<tr class="pos"><td>+</td><td>+</td><td>−</td><td><b>Kronik enfeksiyon</b></td><td>Aşı yok; ayrı oda, makine ve personel</td></tr>
+</tbody></table></div><p class="cites">Kaynak ${cite('HBV')}</p></div>
 <div class="grid g2">
 <div class="card">
  <div class="step"><span class="num">1</span><div><b>Duyarlı hasta</b><br>HBsAg−, anti-HBc−, anti-HBs &lt;10</div></div>
  <div class="step"><span class="num">2</span><div><b>Birinci seri</b><br>40 µg ya da adjuvanlı aşı</div></div>
  <div class="step"><span class="num">3</span><div><b>anti-HBs</b><br>son dozdan 1–2 ay sonra</div></div>
  <div class="step"><span class="num">4</span><div><b>İkinci tam seri</b> (&lt;10 ise)<br>adjuvanlı aşıya geçiş düşünülebilir</div></div>
- <p class="note">Eşik: anti-HBs ≥10 mIU/mL koruyucu · Seri sınırı: en fazla iki tam seri · Alternatif hedef: Alman Nefroloji Derneği &gt;100 IU/L · HepB-CpG: 2 doz + anti-HBs; &lt;10 ise 2 doz daha (CDC) · PD ve ev HD: aynı aşı ve izlem.</p>
+ <p class="note">Eşik: anti-HBs ≥10 mIU/mL koruyucu · Seri sınırı: en fazla iki tam seri · Seri yarıda kalırsa yeniden başlatılmaz · HepB-CpG: 2 doz + anti-HBs; &lt;10 ise 2 doz daha (CDC) · PD ve ev HD: aynı aşı ve izlem.</p>
 </div>
 <div class="card teal">
  <label for="h_s">Tamamlanan seri</label><select id="h_s"><option value="1">1 seri</option><option value="2">2 seri</option></select>
  <label for="h_v">Seriden 1–2 ay sonra anti-HBs (mIU/mL)</label><input id="h_v" type="number" min="0" step="0.1" placeholder="ör. 6">
- <div id="h_r"></div>
+ <div id="h_r"><p class="note" style="margin-top:12px">Tamamlanan seri sayısını seçip anti-HBs değerini girin.</p></div>
 </div></div>`;
-function hbvCalc(){const s=+$('#h_s').value, v=$('#h_v').value; const r=$('#h_r'); if(v===''){r.innerHTML='';return}
+function hbvCalc(){const s=+$('#h_s').value, v=$('#h_v').value; const r=$('#h_r'); if(v===''){r.innerHTML='<p class="note" style="margin-top:12px">Tamamlanan seri sayısını seçip anti-HBs değerini girin.</p>';return}
   const n=+v; if(n>=10) r.innerHTML='<div class="res ok">Yanıtlı: yılda bir anti-HBs; &lt;10 olursa 1 rapel, ardından yıllık izleme devam (rapel sonrası hemen test gerekmez). HBsAg izlemi gerekmez.</div>';
   else if(s===1) r.innerHTML='<div class="res bad">İkinci tam seri önerilir; adjuvanlı aşıya geçiş düşünülebilir. Duyarlı olduğu sürece aylık HBsAg.</div>';
   else r.innerHTML='<div class="res bad">Yanıtsız: ek doz önerilmez; aylık HBsAg ile duyarlı hasta olarak izlenir; maruziyette HBIG değerlendirilir.</div>';}
@@ -451,20 +501,15 @@ function bindHastalar(){
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='diyalizde-asilama-kayitlar.csv';a.click();};
 }
 
+V.kanit=()=>`
+<p class="kicker">Kanıt özeti</p><h1>Önerilerin dayandığı temel çalışmalar</h1>
+<p class="lead">Koyu kırmızı: istatistiksel olarak anlamlı fark. Gözlemsel çalışmalarda sağlıklı aşılanan yanlılığı etkiyi büyütebilir.</p>
+<div class="card"><div class="tscroll"><table class="evt">
+<thead><tr><th>Konu</th><th>Çalışma</th><th>Karşılaştırma</th><th>Sonlanım</th><th>Sonuç</th><th>Anlamlılık</th></tr></thead>
+<tbody><tr><td><span class="pill gr">Hepatit B</span></td><td><b>Tong 2005</b> <a class="ref" href="#/kaynak">16</a><br><span class="mut">RKÇ · Prediyaliz ve HD</span></td><td>Fendrix ×4 vs Engerix-B 2×20 µg ×4</td><td>Rapel gereksinimi</td><td class="sig"><b>%18 vs %39</b></td><td><span class="sigpill s">p=0,014</span></td></tr><tr><td><span class="pill gr">Hepatit B</span></td><td><b>Janssen 2013</b> <a class="ref" href="#/kaynak">17</a><br><span class="mut">RKÇ · KBH, n=521</span></td><td>HepB-CpG ×3 vs Engerix-B çift doz ×4</td><td>Serokoruma (28. hafta)</td><td class="sig"><b>%89,9 vs %81,8</b></td><td><span class="sigpill s">üstünlük</span></td></tr><tr><td><span class="pill gr">Hepatit B</span></td><td><b>Kittrakulrat 2024</b> <a class="ref" href="#/kaynak">18</a><br><span class="mut">RKÇ · İleri KBH ve diyaliz, n=133</span></td><td>Hızlandırılmış (0-1-4-8. hafta) vs standart</td><td>Serokoruma (12. hafta)</td><td class="sig"><b>%83,1 vs %63,2</b></td><td><span class="sigpill s">p=0,01</span></td></tr><tr><td><span class="pill gr">Hepatit B</span></td><td><b>Manley 2023</b> <a class="ref" href="#/kaynak">19</a><br><span class="mut">Retrospektif · Diyaliz, n=3509</span></td><td>HepB-CpG ×2 vs Engerix-B ×4</td><td>Serokoruma</td><td class="sig"><b>%50,1 vs %62,9</b></td><td><span class="sigpill s">p<0,0001 (düşük)</span></td></tr><tr><td><span class="pill gr">Hepatit B</span></td><td><b>Manley 2023</b> <a class="ref" href="#/kaynak">19</a><br><span class="mut">Retrospektif · Diyaliz</span></td><td>HepB-CpG ≤4 doz vs Engerix-B ×4</td><td>Serokoruma</td><td class="sig"><b>%82,0 vs %62,9</b></td><td><span class="sigpill s">p<0,0001</span></td></tr><tr><td><span class="pill gr">Hepatit B</span></td><td><b>Girndt 2022 (HBV-18)</b> <a class="ref" href="#/kaynak">20</a><br><span class="mut">RKÇ, faz 3 · Yanıtsız HD, n=155</span></td><td>Tek doz rapel: HepB-CpG vs Engerix-B</td><td>Serokoruma</td><td class="sig"><b>%52,8 vs %32,6</b></td><td><span class="sigpill s">anlamlı (post hoc)</span></td></tr><tr><td><span class="pill gr">İnfluenza</span></td><td><b>Davis 2026</b> <a class="ref" href="#/kaynak">21</a><br><span class="mut">Kohort (USRDS) · ≥65 yaş HD, 578.232 hasta-sezon</span></td><td>Yüksek doz vs standart doz</td><td>İnfluenza tanısı (göreli etkinlik)</td><td class="ns"><b>%5,1 (−0,7 ile 10,5)</b></td><td><span class="sigpill n">anlamsız</span></td></tr><tr><td><span class="pill gr">İnfluenza</span></td><td><b>Davis 2026</b> <a class="ref" href="#/kaynak">21</a><br><span class="mut">Kohort (USRDS) · ≥65 yaş HD</span></td><td>Hücre kültürü vs standart doz</td><td>İnfluenza tanısı (göreli etkinlik)</td><td class="sig"><b>%18,3 (2,2 ile 31,7)</b></td><td><span class="sigpill s">anlamlı</span></td></tr><tr><td><span class="pill gr">RSV</span></td><td><b>Lassen 2026 (DAN-RSV)</b> <a class="ref" href="#/kaynak">22</a><br><span class="mut">Pragmatik RKÇ · ≥60 yaş, n=131.276</span></td><td>Aşı vs aşısız</td><td>RSV ilişkili yatış (aşı etkinliği)</td><td class="sig"><b>%83,3 (42,9 ile 96,9)</b></td><td><span class="sigpill s">anlamlı</span></td></tr><tr><td><span class="pill gr">RSV</span></td><td><b>Martino 2026</b> <a class="ref" href="#/kaynak">23</a><br><span class="mut">Retrospektif · HD, n=56</span></td><td>Aşılı vs aşısız</td><td>Solunum enfeksiyonuyla yatış</td><td class="sig"><b>%14,3 vs %39,3</b></td><td><span class="sigpill s">p=0,035 (keşif amaçlı)</span></td></tr><tr><td><span class="pill gr">Pnömokok</span></td><td><b>Gilbertson 2011</b> <a class="ref" href="#/kaynak">24</a><br><span class="mut">Kohort (USRDS) · Prevalan HD</span></td><td>Pnömokok + influenza vs aşısız</td><td>Tüm nedenli ölüm</td><td class="sig"><b>HR 0,73 (0,68–0,78)</b></td><td><span class="sigpill s">anlamlı (gözlemsel)</span></td></tr><tr><td><span class="pill gr">Erişim</span></td><td><b>Puri 2026</b> <a class="ref" href="#/kaynak">25</a><br><span class="mut">Kesitsel · Diyalize başlayan, n=132</span></td><td>Nefroloji izlemi var vs yok</td><td>HBV aşılanması</td><td class="sig"><b>%72,1 vs %21,9</b></td><td><span class="sigpill s">p<0,001</span></td></tr></tbody></table></div></div>`;
 V.kaynak=()=>`
 <p class="kicker">Dayanak</p><h1>Kaynaklar</h1>
-<div class="card"><ol style="margin:0;padding-left:20px;line-height:1.7">
-<li>CDC. Recommendations for preventing transmission of infections among chronic hemodialysis patients. MMWR Recomm Rep 2001;50(RR-5):1–43.</li>
-<li>Schillie S ve ark. Prevention of hepatitis B virus infection in the United States: ACIP recommendations. MMWR Recomm Rep 2018;67(RR-1):1–31.</li>
-<li>CDC erişkin aşı takvimi (Temmuz 2025; 2026–27’de geçerli) ve genel uygulama kuralları.</li>
-<li>Grohskopf LA ve ark. MMWR 2025;74:500–7 (influenza).</li>
-<li>Kobayashi M ve ark. MMWR 2025;74:1–8 (pnömokok).</li>
-<li>Anderson TC ve ark. MMWR 2022;71:80–4 (rekombinant zoster).</li>
-<li>CDC RSV ve COVID-19 önerileri, 2025–2027; NACI. Updated guidance on RSV vaccines, 10 Nisan 2026.</li>
-<li>EASL HBV kılavuzu. J Hepatol 2025.</li>
-<li>Girndt M. Am J Kidney Dis 2026;87:841–51 · Sam R ve ark. Kidney Med 2024;6:100775 · Chancharoenthana W ve ark. Ren Fail 2025;47:2541873.</li>
-<li>Türkiye EKMUD Erişkin Bağışıklama Rehberi 2024–2025 · Klimik KBH aşı kontrol listesi 2026 · T.C. Sağlık Bakanlığı Böbrek Hastalıkları Önleme ve Kontrol Programı 2025–2030.</li>
-</ol></div>
+<div class="card"><ol class="refs">${REFS.map((r,i)=>`${r.g?`<li class="rg" value="${i+1}">${r.g}</li>`:""}<li value="${i+1}">${esc(r.t)}${r.u?` <a href="${r.u}" target="_blank" rel="noopener">${r.u.includes("doi.org")?"doi:"+r.u.split("doi.org/")[1]:r.u.includes("pubmed")?"PMID:11349873":"bağlantı"}</a>`:""}</li>`).join("")}</ol><p class="note" style="margin-top:10px">İçerik son güncelleme: Aralık 2026 · Sürüm 1.2</p></div>
 <div class="card cu" style="margin-top:14px"><p style="margin:0"><b>Hazırlayan:</b> Prof. Dr. Ekrem KARA, Recep Tayyip Erdoğan Üniversitesi Tıp Fakültesi, İç Hastalıkları Anabilim Dalı, Nefroloji Bilim Dalı.</p></div><h3 style="margin:22px 0 10px">RTEÜ Nefroloji uygulamaları</h3><div class="appgrid"><a class="card applnk" href="https://karadr79.github.io/nefro-kons/" target="_blank" rel="noopener"><b>Nefro Kons</b><span>Nefroloji konsültasyon formu ve el kitabı ↗</span></a><a class="card applnk" href="https://karadr79.github.io/NefroHesapAraclar/" target="_blank" rel="noopener"><b>Nefro Araçlar</b><span>eGFR, elektrolit ve ilaç dozu hesapları ↗</span></a><a class="card applnk" href="https://karadr79.github.io/KBHRehberi/" target="_blank" rel="noopener"><b>KBH Rehberi</b><span>KDIGO önerileri ve klinik hesaplayıcılar ↗</span></a><a class="card applnk" href="https://karadr79.github.io/NakilRehberi/" target="_blank" rel="noopener"><b>Nakil Rehberi</b><span>Böbrek nakli adayı ve alıcısının izlemi ↗</span></a><a class="card applnk" href="https://karadr79.github.io/KlinikBeslenme/" target="_blank" rel="noopener"><b>Klinik Beslenme</b><span>Hastanede beslenme desteği ↗</span></a><a class="card applnk" href="https://karadr79.github.io/SemiyolojiRehberi/" target="_blank" rel="noopener"><b>Semiyoloji</b><span>Fizik muayene ve semiyoloji rehberi ↗</span></a></div>`;
 
 /* ---------- router ---------- */
