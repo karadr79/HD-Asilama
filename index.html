@@ -225,40 +225,43 @@ function buildPlan(d){
   add({k:'FLU',t:'İnfluenza',c:C.teal,what:age>=65?'≥65 yaş: güçlendirilmiş aşı (yüksek doz, adjuvanlı veya rekombinant).':'İnaktive aşı (nazal canlı aşı değil).',how:'Her yıl; Eylül–Ekim tercih edilir, sezon boyunca yapılabilir.',when:'Her yıl',season:true});
   // Pnömokok
   const pp=d.pneumo;
-  if(pp==='none') add({k:'PNO',t:'Pnömokok',c:C.deep,what:'Konjuge aşı yok ya da bilinmiyor.',how:'PCV20 ya da PCV21 tek doz; ya da PCV15 → ≥8 hafta → PPSV23.',when:'0. ay',m:[0]});
-  else if(pp==='ppsv23') add({k:'PNO',t:'Pnömokok',c:C.deep,what:'Yalnız PPSV23 almış.',how:'PPSV23’ten ≥1 yıl sonra PCV20, PCV21 veya PCV15.',when:'≥1 yıl sonra'});
+  if(pp==='none') add({k:'PNO',t:'Pnömokok',c:C.deep,what:'Konjuge aşı yok ya da bilinmiyor.',how:'PCV20 ya da PCV21 tek doz; ya da PCV15, ≥8 hafta sonra PPSV23 (kronik böbrek yetmezliği ve nefrotik sendrom bağışıklığı baskılayan durum sayılır).',when:'0. ay',m:[0]});
+  else if(pp==='ppsv23') add({k:'PNO',t:'Pnömokok',c:C.deep,what:'Yalnız PPSV23 almış.',how:'PPSV23’ten ≥1 yıl sonra PCV20, PCV21 veya PCV15; PCV15 kullanılırsa ek PPSV23 gerekmez.',when:'≥1 yıl sonra'});
   else if(pp==='pcv13') add({k:'PNO',t:'Pnömokok',c:C.deep,what:'Yalnız PCV13 almış.',how:'PCV13’ten ≥1 yıl sonra PCV20 veya PCV21.',when:'≥1 yıl sonra'});
   else if(pp==='pcv13p') add({k:'PNO',t:'Pnömokok',c:C.deep,what:'PCV13 ve PPSV23 almış.',how:'Son pnömokok dozundan ≥5 yıl sonra PCV20 veya PCV21. ≥65 yaşta seri ≥65 yaşta tamamlandıysa ek doz ortak karar ile.',when:'≥5 yıl sonra'});
-  else if(pp==='pcv15') add({k:'PNO',t:'Pnömokok',c:C.deep,what:'PCV15 almış, PPSV23 yok.',how:'≥8 hafta sonra PPSV23.',when:'≥8 hafta sonra'});
+  else if(pp==='pcv15') add({k:'PNO',t:'Pnömokok',c:C.deep,what:'PCV15 almış, PPSV23 yok.',how:'PPSV23 (KBH bağışıklığı baskılayan durum sayıldığı için PCV15’ten ≥8 hafta sonra).',when:'≥8 hafta sonra'});
   else if(pp==='pcv2021') add({k:'PNO',t:'Pnömokok',c:C.deep,done:true,what:'PCV20 veya PCV21 almış.',how:'Seri tamamlanmıştır; ek doz önerilmez.',when:'Tamam'});
   // RSV
-  if(d.rsv==='yes') add({k:'RSV',t:'RSV',c:C.cu,done:true,what:'Daha önce RSV aşısı almış.',how:'Tekrar dozu önerilmez.',when:'Tamam'});
+  if(d.rsv==='yes') add({k:'RSV',t:'RSV',c:C.cu,done:true,what:'Daha önce RSV aşısı almış.',how:'Tek doz yaşam boyu; tekrar dozu önerilmez.',when:'Tamam'});
   else if(age>=75) add({k:'RSV',t:'RSV',c:C.cu,what:'≥75 yaş.',how:'Tek doz; yılın herhangi bir zamanında, tercihen yaz sonu–sonbahar.',when:'Tek doz',m:[0]});
   else if(age>=50 && dial) add({k:'RSV',t:'RSV',c:C.cu,what:'50–74 yaş, diyaliz hastası (ACIP yüksek risk).',how:'Tek doz; tercihen yaz sonu–sonbahar.',when:'Tek doz',m:[0]});
   else if(age>=18 && dial) add({k:'RSV',t:'RSV',c:C.mut,what:'18–49 yaş, diyaliz hastası.',how:'ABD (ACIP) bu yaş için öneri vermiyor; Kanada (NACI, Nisan 2026) diyaliz alan tüm erişkinlere tek doz öneriyor.',when:'Bireysel'});
-  else if(age>=50) add({k:'RSV',t:'RSV',c:C.mut,what:'50–74 yaş, diyaliz dışı.',how:'Yüksek risk koşulu varsa tek doz (ACIP).',when:'Risk varsa'});
+  else if(age>=50 && d.immuno) add({k:'RSV',t:'RSV',c:C.cu,what:'50–74 yaş, orta-ağır immünsüpresyon (ACIP yüksek risk).',how:'Tek doz; tercihen yaz sonu–sonbahar.',when:'Tek doz',m:[0]});
+  else if(age>=50) add({k:'RSV',t:'RSV',c:C.mut,what:'50–74 yaş, diyaliz dışı KBH.',how:'ACIP risk listesinde KBH yalnızca diyabetin komplikasyonu olarak yer alır. Diyabetik KBH, kronik kalp ya da akciğer hastalığı, ağır obezite, bakımevinde yaşama gibi bir risk varsa tek doz.',when:'Risk varsa'});
   // Zona
   const rzvAge = age>=50 || (age>=19 && d.immuno);
   if(rzvAge){
     const g=+d.rzv||0;
     if(g>=2) add({k:'RZV',t:'Rekombinant zoster aşısı (RZV)',c:C.g,done:true,what:'İki doz tamamlanmış.',how:'Rapel önerilmez.',when:'Tamam'});
     else if(g===1) add({k:'RZV',t:'Rekombinant zoster aşısı (RZV)',c:C.g,what:'Bir doz yapılmış.',how:'İkinci doz ilk dozdan 2–6 ay sonra. Canlı zoster aşısı (ZVL) kullanılmaz.',when:'2. doz',m:[]});
-    else add({k:'RZV',t:'Rekombinant zoster aşısı (RZV)',c:C.g,what:age>=50?'≥50 yaş.':'≥19 yaş, immünsüpresif tedavi.',how:'2 doz, 2–6 ay arayla; rapel önerilmez.',when:'0. ay + 2–6 ay',m:[0],win:[2,6]});
+    else add({k:'RZV',t:'Rekombinant zoster aşısı (RZV)',c:C.g,what:age>=50?'≥50 yaş.':'≥19 yaş, immünsüpresif tedavi.',how:'2 doz, 2–6 ay arayla (en kısa aralık 4 hafta); rapel önerilmez. Önceden zona geçirmiş olmak aşıyı ertelemez.',when:'0. ay + 2–6 ay',m:[0],win:[2,6]});
   }
   // COVID-19
-  add({k:'COV',t:'COVID-19',c:C.ink,what:age>=65?'≥65 yaş.':'≥18 yaş.',how:age>=65?'Güncel (2026–27) formül; 6 ay arayla 2 doz.':'Güncel (2026–27) formül; 1 doz.',when:age>=65?'0. ve 6. ay':'Her sezon',m:age>=65?[0,6]:[0]});
+  add({k:'COV',t:'COVID-19',c:C.ink,what:age>=65?'≥65 yaş.':'Erişkin.',how:'Güncel (2026–27) formül. AAFP ve IDSA: tüm erişkinlere 1 doz'+(age>=65?', ≥65 yaşta 6 ay sonra 2. doz':'')+'. CDC/ACIP (Eylül 2025, 2026–27’de geçerli): bireysel karar.'+(d.immuno?' Orta-ağır immünsüpresyonda ek dozlar için CDC immünsüprese şemasına bakılır.':''),when:age>=65?'0. ve 6. ay':'Her sezon',m:age>=65?[0,6]:[0]});
   // Tdap/Td
-  if(d.tdap==='no') add({k:'TD',t:'Tetanoz, difteri, boğmaca',c:C.mut,what:'Tdap hiç yapılmamış ya da bilinmiyor.',how:'Bir kez Tdap; sonra 10 yılda bir Td/Tdap.',when:'0. ay',m:[0]});
+  if(d.tdap==='none') add({k:'TD',t:'Tetanoz, difteri, boğmaca',c:C.mut,what:'Temel seri yapılmamış, eksik ya da bilinmiyor.',how:'Tdap; ≥4 hafta sonra Td/Tdap; 6–12 ay sonra Td/Tdap. Sonra 10 yılda bir.',when:'0, 1, 7. ay',m:[0,1,7]});
+  else if(d.tdap==='no') add({k:'TD',t:'Tetanoz, difteri, boğmaca',c:C.mut,what:'Temel seri tam, erişkinde Tdap yapılmamış.',how:'Bir kez Tdap; sonra 10 yılda bir Td/Tdap.',when:'0. ay',m:[0]});
   else if(d.tdap==='old') add({k:'TD',t:'Tetanoz–difteri',c:C.mut,what:'Son Td/Tdap ≥10 yıl önce.',how:'Td/Tdap rapeli.',when:'0. ay',m:[0]});
   else add({k:'TD',t:'Tetanoz–difteri',c:C.mut,done:true,what:'Son 10 yılda Td/Tdap yapılmış.',how:'10 yılda bir Td/Tdap.',when:'İzlem'});
   // HPV
-  if(age<=26) add({k:'HPV',t:'İnsan papilloma virüsü (HPV)',c:C.teal,what:'≤26 yaş.',how:'3 doz (0, 1–2, 6. ay): erişkin başlangıçta ve immünsüpresyonda 3 doz uygulanır.',when:'0, 1–2, 6. ay',m:[0]});
-  else if(age<=45) add({k:'HPV',t:'İnsan papilloma virüsü (HPV)',c:C.mut,what:'27–45 yaş.',how:'Bireysel karar.',when:'Bireysel'});
+  if(age<=26) add({k:'HPV',t:'İnsan papilloma virüsü (HPV)',c:C.teal,what:'≤26 yaş.',how:'3 doz (0, 1–2, 6. ay): ≥15 yaşta başlayanlarda ve immünsüpresyonda 3 doz.',when:'0, 1–2, 6. ay',m:[0,1,6]});
+  else if(age<=45) add({k:'HPV',t:'İnsan papilloma virüsü (HPV)',c:C.mut,what:'27–45 yaş.',how:'Ortak klinik karar; uygulanırsa 3 doz (0, 1–2, 6. ay).',when:'Bireysel'});
   // Risk temelli
-  if(d.hepa) add({k:'HPA',t:'Hepatit A',c:C.mut,what:'Kronik karaciğer hastalığı, seyahat, HIV veya diğer risk.',how:'2 doz, 0 ve 6–12. ay.',when:'0 ve 6–12. ay',m:[0,6]});
-  if(d.mening) add({k:'MEN',t:'Meningokok',c:C.mut,what:'Aspleni ya da komplement inhibitörü (ekulizumab, ravulizumab).',how:'MenACWY ve MenB; ürüne göre doz ve rapel. İnhibitör başlanmadan önce.',when:'Tedavi öncesi',m:[0]});
-  if(d.mmr) add({k:'MMR',t:'Kızamık-kabakulak-kızamıkçık (MMR), varisella',c:C.cu,what:'Seronegatif, immünsüprese olmayan hasta.',how:'2 doz, ≥4 hafta arayla (canlı aşı). Transplant adayında transplanttan ≥4 hafta önce.',when:'≥4 hafta arayla'});
-  add({k:'LAIV',t:'Canlı influenza (nazal)',c:C.cu,warn:true,what:'KBH’de önerilmez.',how:'İnaktive aşı kullanılır.',when:'—'});
+  if(d.hepa) add({k:'HPA',t:'Hepatit A',c:C.mut,what:'Kronik karaciğer hastalığı, seyahat, HIV veya diğer risk.',how:'2 doz: Havrix 0 ve 6–12. ay, Vaqta 0 ve 6–18. ay. Hepatit A–B kombine aşı 0, 1, 6. ay.',when:'0 ve 6–12. ay',m:[0,6]});
+  if(d.mening) add({k:'MEN',t:'Meningokok',c:C.mut,what:'Aspleni ya da komplement inhibitörü (ekulizumab, ravulizumab).',how:'MenACWY: 2 doz, ≥8 hafta arayla; risk sürdükçe 5 yılda bir rapel. MenB (tüm dozlar aynı ürün): 0, 1–2, 6. ay; 1 yıl sonra rapel, sonra 2–3 yılda bir. Komplement inhibitöründen önce başlanır.',when:'Tedavi öncesi',m:[0]});
+  if(d.mmr && d.immuno) add({k:'MMR',t:'Kızamık-kabakulak-kızamıkçık (MMR), varisella',c:C.cu,warn:true,what:'İmmünsüpresyon işaretli: canlı aşılar ağır immünsüpresyonda kontrendikedir.',how:'İmmünsüpresyonun derecesi ve tedavi zamanlaması uzmanla değerlendirilir; nakil adayında canlı aşılar nakilden ≥4 hafta önce, immünsüpresyon dışında yapılır.',when:'Değerlendirme',m:[]});
+  else if(d.mmr) add({k:'MMR',t:'Kızamık-kabakulak-kızamıkçık (MMR), varisella',c:C.cu,what:'Bağışıklık kanıtı yok, ağır immünsüpresyon yok.',how:'Canlı aşılar. Varisella 2 doz, 4–8 hafta arayla. MMR en az 1 doz (seyahat, sağlık çalışanı ya da immünsüprese kişiyle temas varsa 2 doz, ≥4 hafta arayla). Ağır immünsüpresyon ve gebelikte kontrendike. Nakil adayında nakilden ≥4 hafta önce.',when:'2 doz, 4–8 hafta'});
+  add({k:'LAIV',t:'Canlı influenza (nazal)',c:C.cu,warn:true,what:'KBH’de önlem (precaution); immünsüpresyonda kontrendike.',how:'İnaktive ya da rekombinant aşı kullanılır.',when:'—'});
   return out;
 }
 
@@ -293,7 +296,7 @@ V.pano=()=>`
  <div class="card"><p class="kicker">İnfluenza</p><div class="big">Her yıl</div><p>≥65 yaşta güçlendirilmiş aşı; Eylül–Ekim tercih edilir.</p></div>
  <div class="card"><p class="kicker">Pnömokok</p><div class="big">PCV20/21</div><p>Tek doz; önceki aşılamaya göre seçim.</p></div>
  <div class="card cu"><p class="kicker" style="color:var(--cu)">RSV</p><div class="big" style="color:var(--cu)">Tek doz</div><p>≥75 yaş; 50–74 yaşta diyaliz hastası (ABD). Kanada: diyalizde ≥18.</p></div>
- <div class="card"><p class="kicker">Zona · COVID-19</p><div class="big">RZV · 2026–27</div><p>RZV ≥50 yaş, 2 doz (2–6 ay arayla). COVID-19 güncel formül; ≥65 yaşta 6 ay arayla 2 doz.</p></div>
+ <div class="card"><p class="kicker">Zona · COVID-19</p><div class="big">RZV · 2026–27</div><p>RZV ≥50 yaş, 2 doz (2–6 ay arayla). COVID-19 güncel formül; AAFP/IDSA: ≥65 yaşta 6 ay arayla 2 doz.</p></div>
 </div>
 <div class="card" style="margin-top:16px"><p class="kicker">Uygulama</p>
 <div class="grid g2"><div><div class="step"><span class="num">1</span><div>Deltoid kasına intramüsküler; fistülsüz kol tercih edilebilir.</div></div><div class="step"><span class="num">2</span><div>23 G veya ince iğne, en az 2 dk bası; heparin dozuna göre zamanlama.</div></div></div>
@@ -308,7 +311,7 @@ V.plan=()=>{const d=draft||{};return `
  <div class="row"><div><label for="ad">Ad soyad / protokol no (isteğe bağlı)</label><input id="ad" name="ad" value="${esc(d.ad||'')}"></div></div>
  <div class="row"><div><label for="age">Yaş</label><input id="age" name="age" type="number" min="18" max="110" value="${esc(d.age||'')}" required></div>
  <div><label for="mod">Durum</label><select id="mod" name="mod">${[['HD','Hemodiyaliz'],['PD','Periton diyalizi'],['PRE','Prediyaliz KBH']].map(([v,t])=>`<option value="${v}" ${d.mod===v?'selected':''}>${t}</option>`).join('')}</select></div></div>
- <label class="chk"><input type="checkbox" name="immuno" ${d.immuno?'checked':''}> İmmünsüpresif tedavi (ör. glomerülonefrit)</label>
+ <label class="chk"><input type="checkbox" name="immuno" ${d.immuno?'checked':''}> Orta-ağır immünsüpresyon (ör. glomerülonefrit tedavisi)</label>
  </fieldset>
  <fieldset><legend>Hepatit B serolojisi</legend>
  <div class="row"><div><label for="hbsag">HBsAg</label><select id="hbsag" name="hbsag">${[['','Bilinmiyor'],['neg','Negatif'],['pos','Pozitif']].map(([v,t])=>`<option value="${v}" ${ (d.hbsag??'')===v?'selected':''}>${t}</option>`).join('')}</select></div>
@@ -323,12 +326,12 @@ V.plan=()=>{const d=draft||{};return `
  <label for="pneumo">Pnömokok</label><select id="pneumo" name="pneumo">${[['none','Konjuge aşı yok / bilinmiyor'],['ppsv23','Yalnız PPSV23'],['pcv13','Yalnız PCV13'],['pcv13p','PCV13 + PPSV23'],['pcv15','PCV15 (PPSV23 yok)'],['pcv2021','PCV20 veya PCV21']].map(([v,t])=>`<option value="${v}" ${(d.pneumo??'none')===v?'selected':''}>${t}</option>`).join('')}</select>
  <div class="row"><div><label for="rsv">RSV aşısı</label><select id="rsv" name="rsv">${[['no','Yapılmadı'],['yes','Yapıldı']].map(([v,t])=>`<option value="${v}" ${(d.rsv??'no')===v?'selected':''}>${t}</option>`).join('')}</select></div>
  <div><label for="rzv">Rekombinant zoster (RZV)</label><select id="rzv" name="rzv">${[['0','Yok'],['1','1 doz'],['2','2 doz']].map(([v,t])=>`<option value="${v}" ${(d.rzv??'0')===v?'selected':''}>${t}</option>`).join('')}</select></div></div>
- <label for="tdap">Tetanoz-difteri-boğmaca</label><select id="tdap" name="tdap">${[['no','Tdap hiç yapılmamış / bilinmiyor'],['old','Son Td/Tdap ≥10 yıl önce'],['recent','Son 10 yılda Td/Tdap']].map(([v,t])=>`<option value="${v}" ${(d.tdap??'no')===v?'selected':''}>${t}</option>`).join('')}</select>
+ <label for="tdap">Tetanoz-difteri-boğmaca</label><select id="tdap" name="tdap">${[['none','Temel seri yok / eksik / bilinmiyor'],['no','Temel seri tam, Tdap yapılmamış'],['old','Son Td/Tdap ≥10 yıl önce'],['recent','Son 10 yılda Td/Tdap']].map(([v,t])=>`<option value="${v}" ${(d.tdap??'none')===v?'selected':''}>${t}</option>`).join('')}</select>
  </fieldset>
  <fieldset><legend>Risk temelli</legend>
  <label class="chk"><input type="checkbox" name="hepa" ${d.hepa?'checked':''}> Kronik karaciğer hastalığı, seyahat, HIV (hepatit A)</label>
  <label class="chk"><input type="checkbox" name="mening" ${d.mening?'checked':''}> Aspleni ya da komplement inhibitörü (meningokok)</label>
- <label class="chk"><input type="checkbox" name="mmr" ${d.mmr?'checked':''}> MMR/varisella seronegatif, immünsüprese değil</label>
+ <label class="chk"><input type="checkbox" name="mmr" ${d.mmr?'checked':''}> MMR/varisella bağışıklık kanıtı yok, ağır immünsüpresyon yok</label>
  </fieldset>
 </form>
 <div id="out"></div>
@@ -376,15 +379,15 @@ V.takvim=()=>`
 <tr><td><b>Hepatit B</b></td><td>Duyarlı tüm hastalar</td><td>40 µg, 3–4 doz</td><td>Yıllık anti-HBs</td></tr>
 <tr><td><b>İnfluenza</b></td><td>Herkes</td><td>Tek doz; ≥65 yaşta güçlendirilmiş</td><td>Her yıl</td></tr>
 <tr><td><b>Pnömokok</b></td><td>Herkes</td><td>PCV20 veya PCV21, tek doz</td><td>Önceki aşıya göre</td></tr>
-<tr><td><b>RSV</b></td><td>≥75 yaş; 50–74 yaşta diyaliz (Kanada: diyalizde ≥18)</td><td>Tek doz</td><td>Tekrar yok</td></tr>
+<tr><td><b>RSV</b></td><td>≥75 yaş; 50–74 yaşta diyaliz ya da orta-ağır immünsüpresyon (Kanada: diyalizde ≥18)</td><td>Tek doz</td><td>Tekrar yok</td></tr>
 <tr><td><b>Zona (RZV)</b></td><td>≥50 yaş; immünsüpresyonda ≥19</td><td>2 doz, 2–6 ay arayla</td><td>Rapel yok</td></tr>
-<tr><td><b>COVID-19</b></td><td>Tüm erişkinler</td><td>Güncel formül; ≥65 yaşta 6 ay arayla 2 doz</td><td>Her sezon</td></tr>
-<tr><td><b>Tdap / Td</b></td><td>Herkes</td><td>Bir kez Tdap</td><td>10 yılda bir Td/Tdap</td></tr>
+<tr><td><b>COVID-19</b></td><td>Tüm erişkinler (AAFP/IDSA); CDC: bireysel karar</td><td>Güncel formül; ≥65 yaşta 6 ay arayla 2 doz</td><td>Her sezon</td></tr>
+<tr><td><b>Tdap / Td</b></td><td>Herkes</td><td>Bir kez Tdap; temel seri yoksa 3 doz (0, 1, 6–12. ay)</td><td>10 yılda bir Td/Tdap</td></tr>
 <tr><td><b>HPV</b></td><td>≤26 yaş; 27–45 bireysel karar</td><td>İmmünsüpresyonda 3 doz</td><td>—</td></tr>
-<tr><td><b>Hepatit A</b></td><td>Karaciğer hastalığı, seyahat, HIV, diğer risk</td><td>2 doz, 0 ve 6–12. ay</td><td>—</td></tr>
-<tr><td><b>Meningokok</b></td><td>Aspleni, komplement inhibitörü</td><td>MenACWY ve MenB</td><td>Ürüne göre</td></tr>
-<tr><td><b>MMR, varisella</b></td><td>Seronegatif, immünsüprese olmayan</td><td>2 doz, ≥4 hafta arayla (canlı)</td><td>Transplanttan ≥4 hafta önce</td></tr>
-<tr><td><b>Canlı influenza (nazal)</b></td><td colspan="3"><span class="pill cu">KBH’de önerilmez</span></td></tr>
+<tr><td><b>Hepatit A</b></td><td>Karaciğer hastalığı, seyahat, HIV, diğer risk</td><td>2 doz, 0 ve 6–12 (Vaqta 6–18). ay</td><td>—</td></tr>
+<tr><td><b>Meningokok</b></td><td>Aspleni, komplement inhibitörü</td><td>MenACWY 2 doz; MenB 3 doz</td><td>MenACWY 5 yılda bir; MenB 1 yıl sonra, sonra 2–3 yılda bir</td></tr>
+<tr><td><b>MMR, varisella</b></td><td>Bağışıklık kanıtı yok, ağır immünsüpresyon yok</td><td>Varisella 2 doz (4–8 hafta); MMR 1–2 doz (canlı)</td><td>Transplanttan ≥4 hafta önce</td></tr>
+<tr><td><b>Canlı influenza (nazal)</b></td><td colspan="3"><span class="pill cu">KBH’de önlem; immünsüpresyonda kontrendike</span></td></tr>
 </tbody></table></div>`;
 
 V.hastalar=()=>{const all=store.get();return `
