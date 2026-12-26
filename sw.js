@@ -1,6 +1,6 @@
-const prefix="hdasi-v", version="hdasi-vrelease-c5de5b3e6abe14a8a3cd";
+const prefix="hdasi-v", version="hdasi-vrelease-752cdf35558957012cfa";
 const shell=["./","./index.html","./manifest.webmanifest","./icon.svg"];
-const integrity={"icon.svg":"sha256-oD55gQ+a+v0BusRc1MZeaynmAJjc+R5a3Et+lGhCgAE=","index.html":"sha256-s9fafGLihR+H3EMjnk0no22ug3X17/WdLi6nDeT5Yhc=","manifest.webmanifest":"sha256-vQmmIgOjAJBUsWIkkZatijuXdFGvmx0VqMjK0IvPTdo="};
+const integrity={"icon.svg":"sha256-oD55gQ+a+v0BusRc1MZeaynmAJjc+R5a3Et+lGhCgAE=","index.html":"sha256-KqrCsBOgw7w2/kaImEOG2tZpq+QWsmtaYTht+XA9e2w=","manifest.webmanifest":"sha256-vQmmIgOjAJBUsWIkkZatijuXdFGvmx0VqMjK0IvPTdo="};
 // Only this application's declared shell may enter its own cache.
 const root = new URL('./', self.location.href);
 const allowed = new Set(shell.filter(p=>p!=="./").map(p => new URL(p,root).href));
