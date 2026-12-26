@@ -183,7 +183,29 @@ table.vt{width:100%;border-collapse:collapse}table.vt th,table.vt td{text-align:
 .appgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.applnk{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit}.applnk b{color:var(--teal,#0F6B68)}.applnk span{font-size:.9em;opacity:.8}.applnk:hover{border-color:var(--teal,#0F6B68)}
 @media(max-width:600px){.brand .status{flex:1 1 100%;min-width:0;flex-wrap:wrap;max-width:100%;justify-content:flex-start;gap:6px}.brand .status .net{white-space:normal}}
 </style>
-</head>
+<style>
+@media screen {
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:where(h1,h2,h3,h4,summary,p,li,td,th,label,button){overflow-wrap:anywhere}
+:where(button,summary,input,select,textarea):focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@media(max-width:620px){
+input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select{font-size:max(16px,1rem);max-width:100%;min-width:0}
+}
+}
+
+@media screen {
+
+:root[data-theme=dark] .vcard .kicker{color:#9cddd7!important}
+:root[data-theme=dark] .vnav button:hover{color:var(--ink);border-color:var(--teal)}
+:root[data-theme=dark] :is(.num,.btn:not(.alt):not(.cu)){color:#092321}
+:root[data-theme=dark] .btn.cu{color:#321609}
+a.ref{font-size:max(12px,.8rem)}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.grid>*,.vgrid>*,.card>*{min-width:0}
+@media(max-width:620px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+
+}
+</style></head>
 <body>
 <!--suite-nav--><nav class="suite" aria-label="RTEÜ Nefroloji uygulamaları"><span class="suite-org">RTEÜ Nefroloji</span><ul class="suite-apps"><li><a href="https://karadr79.github.io/nefro-kons/" style="--suite-c:#A9BCD3"><span class="sl">Konsültasyon</span><span class="ss">Konsültasyon</span></a></li><li><a href="https://karadr79.github.io/nefro-kons/#kitap" style="--suite-c:#E8C468"><span class="sl">Konsültasyon kitabı</span><span class="ss">Kitap</span></a></li><li><a href="https://karadr79.github.io/NefroHesapAraclar/" style="--suite-c:#46BDD0"><span class="sl">Hesap araçları</span><span class="ss">Hesap</span></a></li><li><a href="https://karadr79.github.io/KBHRehberi/" style="--suite-c:#7FB0E0"><span class="sl">KBH Rehberi</span><span class="ss">KBH</span></a></li><li><a href="https://karadr79.github.io/NakilRehberi/" style="--suite-c:#C7A6E8"><span class="sl">Nakil Rehberi</span><span class="ss">Nakil</span></a></li><li><a href="https://karadr79.github.io/KlinikBeslenme/" style="--suite-c:#5DBE8F"><span class="sl">Klinik beslenme</span><span class="ss">Beslenme</span></a></li><li><a href="https://karadr79.github.io/SemiyolojiRehberi/" style="--suite-c:#F2A93B"><span class="sl">Semiyoloji</span><span class="ss">Semiyoloji</span></a></li><li><a href="https://karadr79.github.io/HD-Asilama/" style="--suite-c:#E0875A" aria-current="page"><span class="sl">Diyalizde aşılama</span><span class="ss">Aşılama</span></a></li></ul></nav><!--/suite-nav-->
 <header class="top">
@@ -205,9 +227,21 @@ const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const C={teal:'#0F6B68',deep:'#0A4A48',cu:'#A8532A',ink:'#0E2235',mut:'#5B6878',g:'#2F6F6C'};
 const store={
-  get(){try{return JSON.parse(localStorage.getItem('hdasi.kayit')||'[]')}catch(e){return []}},
-  set(v){try{localStorage.setItem('hdasi.kayit',JSON.stringify(v))}catch(e){alert('Kayıt yapılamadı: tarayıcı depolaması kullanılamıyor.')}}
+  get(){
+    try{
+      const text=localStorage.getItem('hdasi.kayit');
+      const rows=text===null?[]:JSON.parse(text);
+      if(!Array.isArray(rows)||rows.some(r=>!r||!Number.isSafeInteger(r.id)||!r.d||typeof r.d!=='object'||Array.isArray(r.d))||new Set(rows.map(r=>r.id)).size!==rows.length)throw Error();
+      return rows;
+    }catch{return null}
+  },
+  set(rows){
+    if(this.get()===null){alert('Aşı kayıtları okunamadı. Mevcut kayıtlar değiştirilmedi.');return false}
+    try{localStorage.setItem('hdasi.kayit',JSON.stringify(rows));return true}
+    catch{alert('Kayıt yapılamadı. Bu ekranı kapatmadan tarayıcı depolamasını kontrol edin.');return false}
+  }
 };
+const readError='Aşı kayıtları okunamadı. Tarayıcı verilerini silmeyin. Kayıt ekleme ve silme durduruldu.';
 
 const REFS=[
  {g:'Kılavuzlar ve resmi öneriler',t:'Centers for Disease Control and Prevention. Recommendations for preventing transmission of infections among chronic hemodialysis patients. MMWR Recomm Rep. 2001;50(RR-5):1–43.',u:'https://pubmed.ncbi.nlm.nih.gov/11349873/'},
@@ -551,7 +585,7 @@ function renderPlan(){
     return f.length?`<tr class="sec"><th colspan="4">İzlem ve tekrarlar</th></tr>`+f.map(x=>`<tr><td>${esc(x.l)}</td><td>${fd(x.dd)}</td><td></td><td>${esc(x.n||'')}</td></tr>`).join(''):''})()}
   </tbody></table><p class="note">Bu kartı diyaliz merkezine, doktor ve eczane ziyaretlerine getirin. Prof. Dr. Ekrem KARA · RTEÜ Nefroloji BD.</p></div>`;
   $('#kart').onclick=()=>doPrint('pc');
-  $('#save').onclick=()=>{const all=store.get();all.unshift({id:Date.now(),tarih:new Date().toISOString(),d,ozet:pl.filter(p=>!p.done&&!p.warn).map(p=>p.t+': '+p.when).join(' · ')});store.set(all);location.hash='#/hastalar'};
+  $('#save').onclick=()=>{const all=store.get();if(!all)return alert(readError);let next=Date.now();while(all.some(r=>r.id===next))next++;all.unshift({id:next,tarih:new Date().toISOString(),d,ozet:pl.filter(p=>!p.done&&!p.warn).map(p=>p.t+': '+p.when).join(' · ')});if(store.set(all))location.hash='#/hastalar'};
   $('#pdf').onclick=()=>doPrint('pp');
 }
 
@@ -630,16 +664,16 @@ V.takvim=()=>`
 <div class="step"><span class="num">5</span><div>Her doz tarih, üretici ve seri (lot) numarası, uygulayan kişiyle kaydedilir; hastaya aşı kartı verilir.</div></div></div></div>
 </div>`;
 
-V.hastalar=()=>{const all=store.get();return `
+V.hastalar=()=>{const all=store.get();if(!all)return `<p role="alert" class="card">${readError}</p>`;return `
 <p class="kicker">Bu cihazda</p><h1>Kayıtlı planlar</h1>
 <p class="lead">Kayıtlar yalnızca bu tarayıcıda saklanır; başka cihaza aktarılmaz.</p>
 ${all.length?`<div class="card" style="overflow-x:auto"><table><thead><tr><th>Tarih</th><th>Hasta</th><th>Yaş / durum</th><th>Bekleyen</th><th></th></tr></thead><tbody>
 ${all.map(r=>`<tr><td>${new Date(r.tarih).toLocaleDateString('tr-TR')}</td><td>${esc(r.d.ad||'—')}</td><td>${esc(r.d.age)} · ${esc(r.d.mod)}</td><td style="font-size:13px">${esc(r.ozet)}</td><td style="white-space:nowrap"><button class="btn alt" data-open="${r.id}" type="button">Aç</button> <button class="btn cu" data-del="${r.id}" type="button">Sil</button></td></tr>`).join('')}
 </tbody></table></div><div class="btns"><button class="btn alt" id="csv" type="button">CSV olarak indir</button></div>`:'<div class="card"><p class="empty">Henüz kayıt yok.</p></div>'}`};
 function bindHastalar(){
-  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const r=store.get().find(x=>x.id==b.dataset.open);if(r){draft=r.d;location.hash='#/plan'}});
-  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('Bu kayıt silinsin mi? Geri alınamaz.')){store.set(store.get().filter(x=>x.id!=b.dataset.del));route()}});
-  const c=$('#csv'); if(c) c.onclick=()=>{const rows=[['Tarih','Hasta','Yaş','Durum','Bekleyen']].concat(store.get().map(r=>[new Date(r.tarih).toLocaleDateString('tr-TR'),r.d.ad||'',r.d.age,r.d.mod,r.ozet]));
+  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const r=store.get()?.find(x=>x.id==b.dataset.open);if(r){draft=r.d;location.hash='#/plan'}});
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('Bu kayıt silinsin mi? Geri alınamaz.')){const rows=store.get();if(!rows)return alert(readError);if(store.set(rows.filter(x=>x.id!=b.dataset.del)))route()}});
+  const c=$('#csv'); if(c) c.onclick=()=>{const plans=store.get();if(!plans)return alert(readError);const rows=[['Tarih','Hasta','Yaş','Durum','Bekleyen']].concat(plans.map(r=>[new Date(r.tarih).toLocaleDateString('tr-TR'),r.d.ad||'',r.d.age,r.d.mod,r.ozet]));
     const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='diyalizde-asilama-kayitlar.csv';a.click();};
 }
@@ -667,6 +701,40 @@ function route(){
     if(sub&&$('#v-'+sub)){requestAnimationFrame(()=>$('#v-'+sub).scrollIntoView({block:'start'}));return}}
   scrollTo(0,0);
 }
+function startRecordView(boot){
+  const body=document.body;
+  const name="clinical-editor:hdasi.kayit";
+  const blocked=(message)=>{
+    const panel=document.createElement('section');
+    panel.setAttribute('role','alert');
+    panel.setAttribute('data-record-guard','true');
+    panel.style.cssText='position:fixed;inset:0;z-index:2147483647;overflow:auto;background:#eef4f6;color:#173448;padding:10vh 6vw;font:17px/1.6 system-ui';
+    const content=document.createElement('div');
+    content.style.cssText='max-width:460px;margin:auto;padding:24px;border-radius:20px;background:white;border-top:5px solid #08746f';
+    const h=document.createElement('strong');h.textContent='Diyalizde Aşılama';
+    const p=document.createElement('p');p.textContent=message;
+    const retry=document.createElement('button');retry.type='button';retry.textContent='Yeniden dene';
+    retry.style.cssText='background:#08635e;color:white;font:600 16px system-ui;border:0;border-radius:10px;padding:13px 18px;cursor:pointer';
+    retry.onclick=()=>location.reload();
+    content.append(h,p,retry);panel.append(content);body.replaceChildren(panel);body.inert=false;retry.focus();
+  };
+  body.inert=true;
+  const run=async()=>{try{await boot();body.inert=false}catch{
+    blocked('Uygulama başlatılamadı. Tarayıcı verilerini silmeden bağlantıyı ve depolama izinlerini kontrol edin.');
+  }};
+  const unsupported=()=>{
+    if(confirm('Tarayıcı tek sekme korumasını desteklemiyor. Bu uygulamanın diğer tüm ekranlarını kapattınız mı?'))return run();
+    blocked('Diğer ekranları kapatın ve tek sekme korumasını destekleyen bir tarayıcıda yeniden deneyin.');
+  };
+  if(!navigator.locks?.request){unsupported();return}
+  navigator.locks.request(name,{mode:'exclusive',ifAvailable:true},async lock=>{
+    if(!lock){blocked('Uygulama başka bir ekranda açık. Kayıtların üzerine yazılmasını önlemek için bu ekran durduruldu. Diğer ekranda çalışmanızı kaydedip o ekranı kapatın.');return}
+    await run();
+    // Keep the lease through async saves. The browser releases it on document destruction.
+    await new Promise(()=>{});
+  }).catch(()=>blocked('Tek sekme koruması başlatılamadı. Açık ekranları ve tarayıcı izinlerini kontrol edin.'));
+}
+startRecordView(()=>{
 applyTh(); addEventListener('hashchange',route); route();
 ;(()=>{
  if(!('serviceWorker' in navigator)||!window.isSecureContext||location.protocol==='file:')return;
@@ -743,6 +811,7 @@ applyTh(); addEventListener('hashchange',route); route();
  }).catch(()=>note('Çevrimdışı önbellek kurulamadı.'));
 })();
 
+});
 </script>
 <noscript>Bu uygulama JavaScript gerektirir.</noscript>
 </body>
