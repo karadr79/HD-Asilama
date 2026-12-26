@@ -123,7 +123,7 @@ tbody tr:nth-child(odd){background:var(--zebra)}
 footer{max-width:1200px;margin:0 auto;padding:0 20px 30px;font-size:12.5px;color:var(--mut)}
 .empty{color:var(--mut);font-style:italic}
 @media print{
-  :root{--ink:#0E2235;--teal:#0F6B68;--body:#39485A;--mut:#5B6878;--paper:#fff;--card:#fff;--card-bd:#CFC5B3;--line:#DDD6C8;--teal-bg:#E4F0EE;--cu-bg:#FBEFE6;--cu:#A8532A;--hl:#DCEBE8;--zebra:rgba(14,34,53,.035)}
+  :root,:root[data-theme="dark"]{--ink:#0E2235;--teal:#0F6B68;--body:#39485A;--mut:#5B6878;--paper:#fff;--card:#fff;--card-bd:#CFC5B3;--line:#DDD6C8;--teal-bg:#E4F0EE;--cu-bg:#FBEFE6;--cu:#A8532A;--hl:#DCEBE8;--zebra:rgba(14,34,53,.035)}
   header.top,nav.tabs,.noprint,footer .noprint{display:none!important}
   body{background:#fff}
   main{padding:0}
@@ -287,13 +287,14 @@ body{background:#fff;padding:16px}.pcard.show{display:block!important;max-width:
 }
 function doPrint(mode){
   if(STANDALONE){
-    const w=window.open(URL.createObjectURL(new Blob([printDoc(mode)],{type:'text/html'})),'_blank');
-    if(w) return;
+    const u=URL.createObjectURL(new Blob([printDoc(mode)],{type:'text/html'}));
+    try{const w=window.open(u,'_blank');if(w){w.opener=null;return}}catch{}
+    finally{setTimeout(()=>URL.revokeObjectURL(u),60000)}
   }
   const off=()=>{document.body.classList.remove('pc','pp');removeEventListener('afterprint',off)};
   document.body.classList.remove('pc','pp'); document.body.classList.add(mode);
   addEventListener('afterprint',off);
-  requestAnimationFrame(()=>setTimeout(()=>print(),50));
+  requestAnimationFrame(()=>setTimeout(()=>{try{window.print()}catch{off();alert('Yazdırma açılamadı. Uygulamayı tarayıcıda açın.')}},50));
 }
 
 /* ---------- Aşılar: aşı başına karar kartları (CDC/ACIP erişkin takvimi ve notları esas) ---------- */
