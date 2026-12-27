@@ -639,7 +639,7 @@ function bindHastalar(){
   document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const r=store.get().find(x=>x.id==b.dataset.open);if(r){draft=r.d;location.hash='#/plan'}});
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('Bu kayıt silinsin mi? Geri alınamaz.')){store.set(store.get().filter(x=>x.id!=b.dataset.del));route()}});
   const c=$('#csv'); if(c) c.onclick=()=>{const rows=[['Tarih','Hasta','Yaş','Durum','Bekleyen']].concat(store.get().map(r=>[new Date(r.tarih).toLocaleDateString('tr-TR'),r.d.ad||'',r.d.age,r.d.mod,r.ozet]));
-    const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');
+    const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/^(?=[=+\-@\t\r])/,"'").replace(/"/g,'""')+'"').join(';')).join('\n');
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='diyalizde-asilama-kayitlar.csv';a.click();};
 }
 
